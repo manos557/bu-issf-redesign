@@ -915,6 +915,42 @@
     .sponsor-logo img{max-height:70px}
   }
 
+
+  /* ============ PERFORMANCE PASS (same UI/UX, cheaper rendering) ============
+     The glass panels used backdrop-filter:blur() over an animated canvas
+     and video, so the browser re-blurred every visible card on every
+     frame and every scroll tick. The panels now use a more opaque tint
+     matched to the old blurred composite over the dark background, which
+     looks the same but composites for free. Likewise the full-screen
+     scanlines drop mix-blend-mode, and the two background-position
+     grid animations become transform animations (compositor-only). */
+  header{backdrop-filter:none;-webkit-backdrop-filter:none;
+    background:linear-gradient(180deg,rgba(2,8,28,.95),rgba(2,6,20,.9))}
+  .card,.big-stat,.pillar-panel,.arch-panel,.hotline,.pod,.acc,.story,.scan-card,.law,.empty{
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+    background:linear-gradient(150deg,rgba(6,36,60,.86),rgba(13,15,54,.88) 42%,rgba(25,22,62,.86))}
+  .person,.terminal{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .chip{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(2,12,34,.9)}
+  .hero-stats div{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,18,44,.8)}
+  .person-rank{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(2,12,34,.82)}
+  .scanlines{mix-blend-mode:normal}
+  .cyber-grid{animation-name:gridScrollT;will-change:transform}
+  @keyframes gridScrollT{
+    from{transform:perspective(700px) rotateX(58deg) translateY(18%)}
+    to{transform:perspective(700px) rotateX(58deg) translateY(calc(18% + 64px))}}
+  .hero-grid-bg{inset:-52px;animation-name:heroGridT;will-change:transform}
+  @keyframes heroGridT{to{transform:translate(52px,52px)}}
+  .hero-video{-webkit-mask-image:none;mask-image:none}
+  .hero-video-shade{background:linear-gradient(90deg,rgba(1,4,18,.82),rgba(1,4,18,.38) 55%,rgba(1,4,18,.12)),
+               linear-gradient(180deg,rgba(1,4,18,.25),transparent 40%,rgba(1,3,13,.97))}
+  /* page switch: same fade/rise, without a full-page blur pass */
+  @keyframes pageIn{0%{opacity:0;transform:translateY(30px) scale(.992)}100%{opacity:1;transform:none}}
+  /* icon bob: transform only (border-radius morph repainted every icon) */
+  @keyframes iconBob{50%{transform:translateY(-4px)}}
+  .btn{will-change:auto}
+  .tab{transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+  body.calm .reveal{filter:none}
+  @media (prefers-reduced-motion:reduce){.reveal{filter:none}}
 </style>
 </head>
 <body data-route="home">
@@ -1597,6 +1633,7 @@ function showPage(route){
   });
   document.getElementById("routeAnnouncer").textContent = routeMeta[route].label + " page";
   window.scrollTo(0, 0);
+  if (route === "committee") ensurePeople();
   onScroll();
   /* re-arm counters/reveals now visible */
   document.querySelectorAll('.page[data-page="'+route+'"] [data-count]').forEach(function(el){ cio.observe(el); });
@@ -1640,12 +1677,25 @@ function setCalm(on){
     b.setAttribute("aria-pressed", calm);
   });
   document.querySelectorAll(".hero-video").forEach(function(v){
-    if (calm || reduced) { v.pause(); } else { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+    if (calm || reduced || !heroVisible) { v.pause(); } else { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
   });
   if (!calm) { typeLoop(); flagLoop(); }
   else { document.getElementById("typed").textContent = phrases[0]; }
 }
 calmBtn.addEventListener("click", function(){ setCalm(!calm); });
+/* don't decode the hero video while it is scrolled past or another
+   page is showing; resume exactly where it left off when it returns */
+var heroVisible = true;
+if ("IntersectionObserver" in window){
+  var heroIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      heroVisible = e.isIntersecting;
+      if (!heroVisible || calm || reduced) e.target.pause();
+      else { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function(){}); }
+    });
+  },{threshold:0.01});
+  document.querySelectorAll(".hero-video").forEach(function(v){ heroIO.observe(v); });
+}
 if (reduced) document.querySelectorAll(".hero-video").forEach(function(v){ v.pause(); v.removeAttribute("autoplay"); });
 document.querySelectorAll("[data-calm-toggle]").forEach(function(b){
   b.setAttribute("aria-pressed","false");
@@ -1675,18 +1725,29 @@ vision.innerHTML = vision.textContent.trim().split(/\s+/).map(function(w){
   return '<span class="w'+hl+'">'+w+"</span>";
 }).join(" ");
 var vWords = vision.querySelectorAll(".w");
+var lastProgress = -1, lastLit = -1, scrollQueued = false;
 function onScroll(){
+  scrollQueued = false;
   var h = document.documentElement;
   var max = h.scrollHeight - h.clientHeight;
-  progress.style.width = (max > 0 ? (h.scrollTop/max)*100 : 0) + "%";
+  var pct = max > 0 ? (h.scrollTop/max)*100 : 0;
+  if (Math.abs(pct - lastProgress) >= 0.1){
+    lastProgress = pct;
+    progress.style.width = pct + "%";
+  }
   if (currentRoute !== "home") return;
   var rect = vision.getBoundingClientRect();
+  if (rect.bottom < 0 || rect.top > window.innerHeight) return;
   var p = (window.innerHeight*0.85 - rect.top) / (rect.height + window.innerHeight*0.35);
   p = Math.max(0, Math.min(1, p));
   var lit = Math.floor(p * vWords.length);
+  if (lit === lastLit) return;
+  lastLit = lit;
   vWords.forEach(function(w,i){ w.classList.toggle("lit", i < lit); });
 }
-window.addEventListener("scroll", onScroll, {passive:true});
+window.addEventListener("scroll", function(){
+  if (!scrollQueued){ scrollQueued = true; requestAnimationFrame(onScroll); }
+}, {passive:true});
 
 /* ---------- reveal on scroll ---------- */
 var io = new IntersectionObserver(function(entries){
@@ -1718,6 +1779,7 @@ var typed = document.getElementById("typed"), pi = 0, ci = 0, deleting = false, 
 function typeLoop(){
   clearTimeout(typeTimer);
   if (calm || reduced){ typed.textContent = phrases[0]; return; }
+  if (currentRoute !== "home"){ typeTimer = setTimeout(typeLoop, 600); return; }
   var word = phrases[pi];
   typed.textContent = word.slice(0, ci);
   var delay = deleting ? 34 : 72;
@@ -1733,6 +1795,7 @@ var flagEl = document.getElementById("flagTyped"), fi = 0, fj = 0, fDel = false,
 function flagLoop(){
   clearTimeout(flagTimer);
   if (calm || reduced){ flagEl.textContent = flagPhrases[0]; return; }
+  if (currentRoute !== "event"){ flagTimer = setTimeout(flagLoop, 600); return; }
   var word = flagPhrases[fi];
   flagEl.textContent = word.slice(0, fj);
   var delay = fDel ? 30 : 62;
@@ -1754,42 +1817,65 @@ function sizeCanvas(){
     vx:(Math.random()-.5)*.45, vy:(Math.random()-.5)*.45, r:Math.random()*1.8+.7});
 }
 sizeCanvas();
-window.addEventListener("resize", sizeCanvas);
-function drawNet(){
+/* ignore small height-only resizes (mobile URL bar) so the field does
+   not reset mid-scroll; debounce real resizes */
+var resizeTimer = null;
+window.addEventListener("resize", function(){
+  if (Math.abs(window.innerWidth - W) < 2 && Math.abs(window.innerHeight - H) < 140) return;
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(sizeCanvas, 150);
+});
+var lastFrame = 0;
+function drawNet(ts){
   requestAnimationFrame(drawNet);
   if (calm || reduced) return;
+  /* cap at ~30fps: the drift is slow, so motion looks the same at
+     half the CPU cost; step scales with elapsed time to keep speed */
+  if (ts - lastFrame < 32) return;
+  var step = lastFrame ? Math.min(3, (ts - lastFrame) / 16.667) : 1;
+  lastFrame = ts;
   ctx.clearRect(0,0,W,H);
-  tick++;
-  var i,j,p,q,dx,dy,d;
+  tick += step;
+  var i,j,p,q,dx,dy,d, damp = Math.pow(.992, step);
   for (i=0;i<pts.length;i++){
     p = pts[i];
-    p.vx += Math.sin(tick/90 + i)*.0016; p.vy += Math.cos(tick/110 + i*1.7)*.0016;
-    p.vx *= .992; p.vy *= .992;
-    if (Math.abs(p.vx) < .12) p.vx += (Math.random()-.5)*.02;
-    if (Math.abs(p.vy) < .12) p.vy += (Math.random()-.5)*.02;
-    p.x += p.vx; p.y += p.vy;
+    p.vx += Math.sin(tick/90 + i)*.0016*step; p.vy += Math.cos(tick/110 + i*1.7)*.0016*step;
+    p.vx *= damp; p.vy *= damp;
+    if (Math.abs(p.vx) < .12) p.vx += (Math.random()-.5)*.02*step;
+    if (Math.abs(p.vy) < .12) p.vy += (Math.random()-.5)*.02*step;
+    p.x += p.vx*step; p.y += p.vy*step;
     if (p.x < 0 || p.x > W) p.vx *= -1;
     if (p.y < 0 || p.y > H) p.vy *= -1;
     p.x = Math.max(0, Math.min(W, p.x)); p.y = Math.max(0, Math.min(H, p.y));
   }
+  /* links batched into 4 alpha buckets: 4 strokes instead of hundreds */
+  var buckets = [[],[],[],[]];
   for (i=0;i<pts.length;i++) for (j=i+1;j<pts.length;j++){
     p = pts[i]; q = pts[j]; dx = p.x-q.x; dy = p.y-q.y; d = dx*dx+dy*dy;
-    if (d < 15000){
-      ctx.strokeStyle = "rgba(56,150,255," + (0.3*(1-d/15000)) + ")";
-      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
-    }
+    if (d < 15000) buckets[Math.min(3, (d/3750)|0)].push(p.x,p.y,q.x,q.y);
+  }
+  ctx.lineWidth = 1;
+  var alphas = [0.26,0.19,0.11,0.04];
+  for (var b=0;b<4;b++){
+    var lines = buckets[b];
+    if (!lines.length) continue;
+    ctx.strokeStyle = "rgba(56,150,255," + alphas[b] + ")";
+    ctx.beginPath();
+    for (i=0;i<lines.length;i+=4){ ctx.moveTo(lines[i],lines[i+1]); ctx.lineTo(lines[i+2],lines[i+3]); }
+    ctx.stroke();
   }
   for (i=0;i<pts.length;i++){
     p = pts[i];
     var pulse = .65 + .35*Math.sin(tick/26 + i*1.3);
-    ctx.fillStyle = i % 5 === 0 ? "rgba(196,181,253,"+pulse+")" : "rgba(103,232,249,"+pulse+")";
-    ctx.shadowColor = i % 5 === 0 ? "rgba(167,139,250,.9)" : "rgba(34,211,238,.9)";
-    ctx.shadowBlur = 8*pulse;
+    var rgb = i % 5 === 0 ? "196,181,253" : "103,232,249";
+    /* soft halo circle instead of shadowBlur (very costly per point) */
+    ctx.fillStyle = "rgba(" + rgb + "," + (0.16*pulse) + ")";
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r*2.8,0,6.283); ctx.fill();
+    ctx.fillStyle = "rgba(" + rgb + "," + pulse + ")";
     ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
   }
-  ctx.shadowBlur = 0;
 }
-drawNet();
+requestAnimationFrame(drawNet);
 
 /* ---------- Trimodal pillars ---------- */
 var pillars = [
@@ -1940,7 +2026,7 @@ var hierarchyOrder = ["Executive Core","Information Technology (IT)","Public Rel
 function personCard(p, rank){
   var photo = photos[p[0]];
   var visual = photo
-    ? '<span class="person-photo"><img src="'+photo[0]+'" alt="Portrait of '+esc(p[0])+'" loading="lazy" style="object-position:'+photo[1]+'"></span>'
+    ? '<span class="person-photo"><img src="'+photo[0]+'" alt="Portrait of '+esc(p[0])+'" loading="lazy" decoding="async" style="object-position:'+photo[1]+'"></span>'
     : '<span class="person-photo person-initials" aria-hidden="true"><i>'+initials(p[0])+'</i></span>';
   return '<article class="person">' + visual +
     '<span class="person-rank">'+rank+'</span>' +
@@ -1985,7 +2071,14 @@ function renderPeople(){
 }
 [deptFilter, roleFilter].forEach(function(el){ el.addEventListener("change", renderPeople); });
 searchInput.addEventListener("input", renderPeople);
-renderPeople();
+/* build the 22 portrait cards (and start their lazy image loads) only
+   when the Committee page is first opened, not on every home load */
+var peopleRendered = false;
+function ensurePeople(){
+  if (peopleRendered) return;
+  peopleRendered = true;
+  renderPeople();
+}
 
 /* ---------- terminal ---------- */
 var termBody = document.getElementById("termBody");
@@ -2041,7 +2134,7 @@ var chips = document.getElementById("cmdChips");
   var glyphs = "01ABCDEF<>/\\{}[]#$%&*+=:;ΔΣΩλπ";
   document.querySelectorAll(".ds-track").forEach(function(trackEl, col){
     var out = "";
-    for (var i=0;i<220;i++){
+    for (var i=0;i<110;i++){
       out += glyphs[Math.floor(Math.random()*glyphs.length)] + "\n";
     }
     trackEl.textContent = out + out;
