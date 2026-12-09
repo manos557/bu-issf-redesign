@@ -951,6 +951,53 @@
   .tab{transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
   body.calm .reveal{filter:none}
   @media (prefers-reduced-motion:reduce){.reveal{filter:none}}
+
+  /* ============ HERO BALANCE: NARROW TWO-COLUMN + MOBILE ============
+     Just above the stacking breakpoint the text column runs far taller
+     than the square atom, leaving a large empty area under the atom.
+     In that range the two columns are evened up, the left text is
+     tightened (headline, copy, buttons, one row of stats), and the
+     atom stretches to the full height of the text beside it, its
+     orbits becoming tall ellipses around a centred shield. Desktop
+     widths (>=1280px) keep the original layout untouched. */
+  @media (min-width:961px) and (max-width:1279px){
+    .hero{padding:clamp(52px,5vw,68px) 0 clamp(58px,5.5vw,76px)}
+    .hero-inner{grid-template-columns:1.04fr .96fr;gap:38px;align-items:stretch}
+    .hero-inner>div:first-child{display:flex;flex-direction:column;
+      align-items:flex-start;justify-content:center}
+    .hero h1{font-size:clamp(2.5rem,4.4vw,3.55rem);margin:18px 0 15px}
+    .hero p.sub{width:100%;font-size:1.05rem;line-height:1.58;margin-bottom:17px}
+    .hero .launched{width:100%;margin-bottom:15px;padding:11px 16px}
+    .hero .term-line{margin-bottom:20px}
+    .hero .cta-row{align-self:stretch}
+    .hero .btn{padding:13px 22px}
+    .hero .hero-stats{flex-wrap:nowrap;gap:14px;margin-top:26px;align-self:stretch}
+    .hero .hero-stats div{flex:1 1 0;min-width:0;padding:12px 15px}
+    .hero .hero-stats div span{font-size:.74rem}
+    .orbit-wrap{align-self:stretch;aspect-ratio:auto;width:calc(100% - 20px);
+      max-width:none;margin:0 auto;min-height:540px}
+    .shield-core{inset:auto;top:50%;left:50%;width:39%;aspect-ratio:1;
+      translate:-50% -50%}
+  }
+  /* stacked hero: tighter run from the stats through the atom to Sponsors */
+  @media (max-width:960px){
+    .hero{padding:56px 0 52px}
+    .hero-inner{gap:38px}
+    .orbit-wrap{margin-top:0}
+  }
+  @media (max-width:680px){
+    .hero{padding:44px 0 46px}
+    .hero-inner{gap:34px}
+    .hero p.sub{font-size:1.05rem;line-height:1.58;margin-bottom:20px}
+    .hero .launched{margin-bottom:18px}
+    .hero .term-line{margin-bottom:22px}
+    .hero .btn{padding:14px 18px;font-size:.9rem}
+    .hero .hero-stats{flex-wrap:nowrap;gap:10px;margin-top:30px}
+    .hero .hero-stats div{flex:1 1 0;min-width:0;padding:11px 12px}
+    .hero .hero-stats div b{font-size:1.3rem}
+    .hero .hero-stats div span{font-size:.68rem;letter-spacing:.04em}
+    .orbit-wrap{max-width:350px}
+  }
 </style>
 </head>
 <body data-route="home">
