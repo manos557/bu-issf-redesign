@@ -1,0 +1,2058 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>BU ISSF — Intelligent Systems &amp; Security Forum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Chakra+Petch:wght@400;600;700&family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  :root{
+    --bg:#030816;--panel:rgba(13,27,62,.55);--panel2:rgba(8,18,44,.88);
+    --line:rgba(96,165,250,.22);--line2:rgba(96,165,250,.48);
+    --ink:#eef4ff;--muted:#a9bde0;--faint:#7d93ba;
+    --blue:#2f7bff;--cyan:#22d3ee;--violet:#8b5cf6;--yellow:#ffd93b;--mint:#34d399;--rose:#fb7185;
+    --grad:linear-gradient(92deg,#60a5fa,#22d3ee 45%,#a78bfa);
+    --radius:20px;--max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{margin:0;background:radial-gradient(1100px 620px at 85% -10%,rgba(47,123,255,.22),transparent 60%),radial-gradient(900px 560px at -10% 30%,rgba(139,92,246,.14),transparent 60%),var(--bg);
+    color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.6;overflow-x:clip;
+    padding-top:65px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  ::selection{background:var(--cyan);color:#02101f}
+  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.12;margin:0}
+  a{color:inherit}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  section{position:relative;padding:88px 0}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:12px;margin:0}
+  .kicker::before{content:"";width:34px;height:1px;background:var(--grad);flex:none}
+  .h2{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:800;margin:14px 0}
+  .lede{color:var(--muted);max-width:700px;font-size:1.05rem;margin:0}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .route-tag{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--faint);letter-spacing:.08em}
+
+  /* ambient layers */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:120;box-shadow:0 0 14px rgba(34,211,238,.8)}
+  #net{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.75;pointer-events:none;transition:opacity .6s}
+  body[data-route="support"] #net{opacity:.22}
+  main,footer{position:relative;z-index:1}
+
+  /* page transition wipe */
+  #wipe{position:fixed;inset:0;z-index:200;pointer-events:none;display:grid;place-items:center;
+    background:linear-gradient(115deg,#04102e,#07304a 55%,#1b0f3d);clip-path:inset(0 100% 0 0);visibility:hidden}
+  #wipe.go{visibility:visible;animation:wipe .72s cubic-bezier(.7,0,.2,1) both}
+  #wipe span{font-family:"JetBrains Mono",monospace;letter-spacing:.3em;font-size:.85rem;color:#a5d8ff;text-transform:uppercase}
+  @keyframes wipe{0%{clip-path:inset(0 100% 0 0)}45%,55%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+
+  /* pages */
+  .page{display:none}
+  .page.active{display:block;animation:pageIn .65s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes pageIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:110;backdrop-filter:blur(16px);background:rgba(3,8,22,.78);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;max-width:var(--max);margin:0 auto;padding:10px 20px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px;flex:none}
+  .brand-mark{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--line2);border-radius:13px;
+    background:linear-gradient(145deg,rgba(47,123,255,.35),rgba(34,211,238,.12));box-shadow:0 0 22px rgba(47,123,255,.35)}
+  .brand b{font-family:Sora,sans-serif;font-size:.95rem;display:block;line-height:1.15}
+  .brand span{font-size:.78rem;color:#7cc4ff;display:block;line-height:1.15}
+  nav.links{display:flex;gap:2px;margin-left:auto}
+  nav.links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:10px;position:relative;white-space:nowrap}
+  nav.links a:hover{color:var(--ink)}
+  nav.links a.active{color:var(--cyan)}
+  nav.links a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--grad);border-radius:2px}
+  #calmBtn{border:1px solid var(--line2);background:rgba(52,211,153,.1);color:#a7f3d0;border-radius:999px;
+    padding:8px 15px;font:700 .85rem Manrope,sans-serif;cursor:pointer;white-space:nowrap}
+  #calmBtn[aria-pressed="true"]{background:var(--mint);color:#04241a}
+  #menuBtn{display:none;margin-left:auto;background:none;border:1px solid var(--line2);color:var(--ink);border-radius:10px;width:44px;cursor:pointer;font-size:1.1rem}
+
+  /* ticker */
+  .ticker{background:var(--yellow);color:#141005;overflow:hidden;padding:9px 0;position:relative;z-index:2}
+  body[data-route="support"] .ticker{display:none}
+  .ticker-track{display:flex;width:max-content;animation:tick 26s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker span{font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:.28em;font-size:.8rem;padding:0 26px;white-space:nowrap}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* hero (shared) */
+  .hero{padding:76px 0 88px;overflow:hidden}
+  .hero-grid-bg{position:absolute;inset:0;background:
+    linear-gradient(rgba(96,165,250,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.07) 1px,transparent 1px);
+    background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 30%,transparent 78%)}
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .page-hero{padding:72px 0 56px}
+  .page-hero h1{font-size:clamp(2.2rem,5.6vw,4rem);font-weight:800;letter-spacing:-.015em;margin:20px 0 18px;max-width:880px}
+  .badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);border-radius:999px;padding:7px 15px;
+    font-family:"JetBrains Mono",monospace;font-size:.76rem;letter-spacing:.12em;color:#a5d8ff;background:rgba(47,123,255,.1);flex-wrap:wrap}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 1.8s infinite;flex:none}
+  @keyframes pulse{50%{opacity:.35}}
+  .hero h1{font-size:clamp(2.45rem,6vw,4.4rem);font-weight:800;letter-spacing:-.015em;margin:22px 0 20px}
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .line>span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1 .line:nth-child(2)>span{animation-delay:.14s}
+  .hero h1 .line:nth-child(3)>span{animation-delay:.28s}
+  @keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+  p.sub{color:var(--muted);font-size:1.12rem;max-width:580px;margin:0 0 24px}
+  .launched{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.09);
+    border-radius:14px;padding:13px 18px;margin:0 0 22px;max-width:580px}
+  .launched b{color:#a7f3d0;font-family:Sora,sans-serif}
+  .launched .mono{color:var(--cyan);font-size:.88rem}
+  .term-line{font-family:"JetBrains Mono",monospace;font-size:.95rem;color:#a5d8ff;background:rgba(4,12,30,.75);
+    border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:inline-block;margin-bottom:28px;min-height:48px;max-width:100%}
+  .term-line .prompt{color:var(--mint)}
+  .caret{display:inline-block;width:9px;height:1.05em;background:var(--cyan);vertical-align:text-bottom;margin-left:3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;border-radius:999px;
+    padding:15px 28px;font-size:1rem;transition:transform .25s,box-shadow .25s;will-change:transform;border:0;cursor:pointer;font-family:inherit;min-height:52px}
+  .btn-primary{background:linear-gradient(92deg,var(--blue),#0ea5e9);color:#fff;box-shadow:0 10px 34px rgba(47,123,255,.45)}
+  .btn-primary:hover{box-shadow:0 14px 44px rgba(34,211,238,.55)}
+  .btn-ghost{border:1px solid var(--line2);color:var(--ink);background:rgba(13,27,62,.4)}
+  .btn-ghost:hover{border-color:var(--cyan)}
+  .btn-mint{background:linear-gradient(92deg,#059669,#34d399);color:#03251b;box-shadow:0 10px 34px rgba(52,211,153,.35)}
+  .btn-exit{background:linear-gradient(92deg,#e11d48,#fb7185);color:#fff;box-shadow:0 10px 34px rgba(225,29,72,.45)}
+  .hero-stats{display:flex;gap:34px;margin-top:42px;flex-wrap:wrap}
+  .hero-stats div b{font-family:Sora,sans-serif;font-size:1.55rem;display:block}
+  .hero-stats div span{color:var(--faint);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+  /* orbital shield */
+  .orbit-wrap{position:relative;aspect-ratio:1;max-width:470px;margin:0 auto;width:100%}
+  .orbit{position:absolute;inset:0;border:1px dashed rgba(96,165,250,.35);border-radius:50%;animation:spin 46s linear infinite}
+  .orbit.o2{inset:13%;border-style:solid;border-color:rgba(34,211,238,.22);animation-duration:30s;animation-direction:reverse}
+  .orbit.o3{inset:26%;border-color:rgba(167,139,250,.3);animation-duration:20s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .orbit i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan);top:-6px;left:50%}
+  .orbit.o2 i{background:var(--violet);box-shadow:0 0 16px var(--violet)}
+  .orbit.o3 i{background:var(--yellow);box-shadow:0 0 16px var(--yellow)}
+  .shield-core{position:absolute;inset:31%;display:grid;place-items:center;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,rgba(96,165,250,.4),rgba(6,13,36,.92) 70%);
+    border:1px solid var(--line2);box-shadow:0 0 60px rgba(47,123,255,.45),inset 0 0 40px rgba(34,211,238,.15);
+    animation:floaty 5s ease-in-out infinite}
+  @keyframes floaty{50%{transform:translateY(-10px)}}
+  .chip{position:absolute;font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.08em;
+    background:rgba(6,16,40,.88);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;white-space:nowrap;
+    box-shadow:0 8px 26px rgba(0,0,0,.45);animation:floaty 6s ease-in-out infinite}
+  .chip.c1{top:6%;left:0}.chip.c2{top:20%;right:0;animation-delay:1.2s;color:#c4b5fd}
+  .chip.c3{bottom:16%;left:0;animation-delay:2s;color:#a7f3d0}.chip.c4{bottom:4%;right:2%;animation-delay:.6s;color:#fde68a}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+  /* generic cards / grids */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .split p{color:var(--muted);font-size:1.05rem}
+  .split p strong{color:#8fd0ff}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:30px;overflow:hidden;transition:border-color .3s,transform .3s}
+  .card:hover{border-color:var(--line2)}
+  .card h3{font-size:1.28rem;font-weight:700;margin-bottom:9px;position:relative}
+  .card p{color:var(--muted);margin:0;position:relative}
+  .m-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;background:rgba(47,123,255,.16);border:1px solid var(--line2);position:relative}
+  .m-num{position:absolute;top:22px;right:26px;font-family:"JetBrains Mono",monospace;color:var(--faint);font-size:.85rem}
+  a.card{text-decoration:none;display:block}
+  a.card .go{color:var(--cyan);font-weight:800;display:inline-block;margin-top:16px}
+  .scan-card{position:relative;border:1px solid var(--line);border-radius:26px;background:var(--panel);overflow:hidden;min-height:380px;display:grid;place-items:center}
+  .scan-card::after{content:"";position:absolute;left:0;right:0;height:90px;top:-90px;
+    background:linear-gradient(180deg,transparent,rgba(34,211,238,.18),rgba(34,211,238,.5));animation:scan 3.6s ease-in-out infinite}
+  @keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(470px)}}
+  .scan-tag{position:absolute;bottom:16px;left:16px;font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.16em;color:#7cc4ff}
+
+  /* stats */
+  .stats-band{border-block:1px solid var(--line);background:linear-gradient(180deg,rgba(13,27,62,.35),rgba(6,13,36,.1));padding:64px 0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .stat b{font-family:Sora,sans-serif;font-size:clamp(2rem,4.5vw,3.1rem);font-weight:800;display:block}
+  .stat span{color:var(--muted);font-size:.94rem;display:block;max-width:260px}
+  .src-note{color:var(--faint);font-size:.8rem;margin-top:26px;font-family:"JetBrains Mono",monospace}
+  .big-stat{border:1px solid var(--line);border-radius:26px;background:var(--panel);padding:clamp(28px,4vw,44px);position:relative;overflow:hidden}
+  .big-stat b{font-family:Sora,sans-serif;font-size:clamp(3rem,8vw,5.2rem);font-weight:800;display:block;line-height:1}
+  .big-stat p{color:var(--muted);font-size:1.05rem;margin:14px 0 0;max-width:420px}
+
+  /* tabs / pillars */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 22px}
+  .tab{border:1px solid var(--line2);background:rgba(13,27,62,.4);color:var(--muted);border-radius:999px;
+    padding:12px 24px;font:800 .98rem Manrope,sans-serif;cursor:pointer;transition:all .25s}
+  .tab:hover{color:var(--ink);border-color:var(--cyan)}
+  .tab[aria-selected="true"]{background:linear-gradient(92deg,var(--blue),#0ea5e9);color:#fff;border-color:transparent;box-shadow:0 8px 30px rgba(47,123,255,.45)}
+  .pillar-panel{border:1px solid var(--line);border-radius:26px;background:var(--panel);padding:clamp(26px,4.5vw,48px);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+  .pillar-panel::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;top:-160px;
+    background:radial-gradient(circle,rgba(34,211,238,.2),transparent 65%)}
+  .pillar-panel h3{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800;margin-bottom:14px}
+  .pillar-panel p{color:var(--muted);font-size:1.05rem;margin:0 0 20px;position:relative;z-index:1}
+  .tags{display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1}
+  .tags span{font-family:"JetBrains Mono",monospace;font-size:.74rem;border:1px solid var(--line2);border-radius:999px;padding:6px 13px;color:#a5d8ff}
+  .pillar-art{display:grid;place-items:center;position:relative;z-index:1}
+  .pillar-art svg{width:min(240px,60vw);height:auto;filter:drop-shadow(0 0 26px rgba(34,211,238,.35))}
+  .fade-swap{animation:swap .45s ease both}
+  @keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* vision word reveal */
+  .vision{padding:100px 0;text-align:center}
+  .vision .kicker{justify-content:center}
+  .vision .kicker::after{content:"";width:34px;height:1px;background:var(--grad)}
+  .vision-text{font-family:Sora,sans-serif;font-weight:700;font-size:clamp(1.5rem,3.6vw,2.5rem);line-height:1.45;max-width:920px;margin:26px auto 0}
+  .vision-text .w{opacity:.3;transition:opacity .3s}
+  .vision-text .w.lit{opacity:1}
+  .vision-text .w.hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* architecture */
+  .arch{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;margin-top:36px;align-items:stretch}
+  .arch-list{display:grid;gap:10px}
+  .arch-btn{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:16px;
+    padding:17px 20px;font:800 1rem Manrope,sans-serif;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center}
+  .arch-btn .mono{font-size:.78rem;color:var(--faint)}
+  .arch-btn[aria-selected="true"]{color:var(--ink);border-color:var(--cyan);background:rgba(34,211,238,.1)}
+  .arch-panel{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:clamp(26px,4vw,40px);display:flex;flex-direction:column;justify-content:center}
+  .arch-panel h3{font-size:1.7rem;margin-bottom:12px}
+  .arch-panel p{color:var(--muted);margin:0;font-size:1.05rem}
+
+  /* committee */
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:32px 0 24px}
+  .field{display:grid;gap:7px}
+  .field label{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .field select,.search input{background:rgba(6,16,40,.85);border:1px solid var(--line2);border-radius:12px;color:var(--ink);
+    font:700 .95rem Manrope,sans-serif;padding:11px 14px;max-width:100%}
+  .search{margin-left:auto;display:grid;gap:7px}
+  .search input{min-width:min(280px,78vw)}
+  .search input::placeholder{color:var(--faint)}
+  .people{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .person{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:22px;display:flex;gap:16px;align-items:center;
+    transition:transform .3s,border-color .3s;position:relative;overflow:hidden}
+  .person:hover{transform:translateY(-4px);border-color:var(--cyan)}
+  .avatar{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:Sora,sans-serif;
+    font-weight:800;font-size:1.05rem;color:#fff;background:conic-gradient(from var(--a,0deg),var(--blue),var(--cyan),var(--violet),var(--blue));padding:2px;position:relative}
+  .avatar i{width:100%;height:100%;border-radius:50%;background:#0a1736;display:grid;place-items:center;font-style:normal}
+  .person h3{font-size:1.02rem;font-weight:700;position:relative}
+  .person .role{color:#7cc4ff;font-weight:800;font-size:.82rem;position:relative}
+  .person .meta{color:var(--faint);font-size:.82rem;position:relative}
+  .person .dept{display:inline-block;margin-top:7px;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.08em;
+    border:1px solid var(--line2);border-radius:999px;padding:3px 10px;color:#a5d8ff;position:relative}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 20px;border:1px dashed var(--line2);border-radius:18px}
+  .story{border:1px solid var(--line);border-radius:26px;background:linear-gradient(135deg,rgba(47,123,255,.14),rgba(139,92,246,.1)),var(--panel);
+    padding:clamp(28px,4.5vw,48px);display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+  .story-date{font-family:Sora,sans-serif;text-align:center;border:1px solid var(--line2);border-radius:20px;padding:22px 26px;background:rgba(4,12,30,.6)}
+  .story-date b{font-size:2.6rem;display:block;line-height:1}
+  .story-date span{color:var(--cyan);font-family:"JetBrains Mono",monospace;font-size:.8rem;letter-spacing:.14em}
+  .story p{color:var(--muted);margin:0 0 12px;font-size:1.04rem}
+
+  /* support */
+  .support-hero{background:radial-gradient(760px 420px at 50% 0%,rgba(52,211,153,.16),transparent 70%)}
+  .safe-line{font-family:Sora,sans-serif;font-size:clamp(1.4rem,3.4vw,2.1rem);font-weight:700;color:#a7f3d0;margin:0 0 18px}
+  .hotline{border:1px solid rgba(52,211,153,.35);border-radius:20px;background:rgba(6,26,24,.55);padding:26px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+  .hotline:hover{border-color:var(--mint);transform:translateY(-3px)}
+  .hotline .n{font-family:"JetBrains Mono",monospace;color:var(--mint);font-size:.75rem;letter-spacing:.16em}
+  .hotline h3{font-size:1.15rem;margin:10px 0 6px}
+  .hotline p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+  .hotline .num{font-family:Sora,sans-serif;font-size:clamp(1.35rem,3vw,1.8rem);font-weight:800;color:#fff;text-decoration:none;display:inline-block;padding:6px 0;word-break:break-all}
+  .hotline .num:hover{color:var(--mint)}
+  .hotline a.mail{color:#a7f3d0;font-weight:700;word-break:break-all;display:inline-block;padding:6px 0}
+  .acc{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;margin-bottom:14px}
+  .acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;
+    color:var(--ink);font:800 1.08rem Sora,sans-serif;padding:22px 26px;cursor:pointer}
+  .acc-btn .chev{color:var(--cyan);font-family:"JetBrains Mono",monospace;transition:transform .3s;flex:none}
+  .acc.open .acc-btn .chev{transform:rotate(45deg)}
+  .acc-panel{display:none;padding:0 26px 26px;color:var(--muted)}
+  .acc.open .acc-panel{display:block;animation:swap .4s ease both}
+  .acc-panel p{margin:0 0 12px}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .checklist li{display:flex;gap:12px;align-items:flex-start}
+  .checklist li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+    background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.45);color:var(--mint);font-weight:800;font-size:.85rem;margin-top:1px}
+  .acc-panel a{color:var(--cyan);font-weight:800}
+  .law-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .law{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(4,12,30,.55)}
+  .law b{color:var(--ink);display:block;margin-bottom:5px}
+  #quickExitFab{display:none;position:fixed;right:18px;z-index:115;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body[data-route="support"] #quickExitFab{display:inline-flex}
+
+  /* event */
+  .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;align-items:end;margin-top:38px}
+  .pod{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:26px;text-align:center;transition:transform .3s,border-color .3s}
+  .pod:hover{transform:translateY(-6px);border-color:var(--yellow)}
+  .pod .rank{font-family:Sora,sans-serif;font-size:2.4rem;font-weight:800;display:block}
+  .pod.p1{padding:40px 26px;border-color:rgba(255,217,59,.55);background:linear-gradient(180deg,rgba(255,217,59,.13),rgba(13,27,62,.55))}
+  .pod.p1 .rank{color:var(--yellow);font-size:3.2rem}
+  .pod span{color:var(--muted);font-weight:700}
+  .flag-line{font-family:"JetBrains Mono",monospace;color:#a5d8ff;background:#040b1e;border:1px solid var(--line2);
+    border-radius:14px;padding:18px 20px;overflow-wrap:anywhere}
+
+  /* terminal */
+  .terminal{border:1px solid var(--line2);border-radius:20px;background:#040b1e;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .term-head{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line);background:rgba(13,27,62,.5)}
+  .term-head i{width:12px;height:12px;border-radius:50%}
+  .term-head span{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--faint);margin-left:8px}
+  .term-body{padding:20px;font-family:"JetBrains Mono",monospace;font-size:.92rem;min-height:220px;max-height:340px;overflow-y:auto}
+  .term-body .ln{margin:0 0 8px;white-space:pre-wrap;word-break:break-word}
+  .term-body .in{color:#a7f3d0}.term-body .out{color:#b9cdf0}.term-body .sys{color:var(--faint)}
+  .term-form{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:12px 18px}
+  .term-form .prompt{font-family:"JetBrains Mono",monospace;color:var(--mint);font-weight:700}
+  .term-form input{flex:1;background:none;border:0;outline:0;color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:.95rem;min-width:0}
+  .cmd-chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+  .cmd-chips button{border:1px solid var(--line2);background:rgba(13,27,62,.5);color:#a5d8ff;border-radius:999px;
+    padding:9px 17px;font:700 .85rem "JetBrains Mono",monospace;cursor:pointer}
+  .cmd-chips button:hover{border-color:var(--cyan);color:#fff}
+  .run-btn{border:1px solid var(--line2);background:transparent;color:var(--cyan);border-radius:999px;padding:8px 18px;font:800 .88rem Manrope,sans-serif;cursor:pointer}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:64px 0 40px;background:rgba(4,10,26,.78)}
+  .foot-grid{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:44px}
+  footer p{color:var(--muted)}
+  footer h4{font-family:"JetBrains Mono",monospace;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin:0 0 16px}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li a{color:var(--muted);text-decoration:none;display:inline-block;padding:7px 0;font-weight:600}
+  footer li a:hover,footer li a.active{color:var(--cyan)}
+  .contact-line{display:flex;gap:12px;color:var(--muted);margin-bottom:14px;align-items:flex-start}
+  .contact-line a{color:var(--ink);text-decoration:none;font-weight:700;word-break:break-all;padding:4px 0}
+  .foot-bottom{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;display:flex;gap:16px;flex-wrap:wrap;
+    justify-content:space-between;color:var(--faint);font-size:.88rem}
+
+  /* calm mode + reduced motion */
+  body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+  body.calm #net,body.calm .data-stream,body.calm .scanlines,body.calm .hud-frame{display:none}
+  body.calm .reveal{opacity:1;transform:none}
+  body.calm .vision-text .w{opacity:1}
+  body.calm #wipe{display:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+    .vision-text .w{opacity:1}
+  }
+  @media (max-width:1080px){
+    nav.links a{padding:10px 8px;font-size:.88rem}
+    .brand-text span{display:none}
+  }
+  @media (max-width:960px){
+    .hero-inner{grid-template-columns:1fr;gap:52px}
+    .split,.pillar-panel,.arch{grid-template-columns:1fr}
+    .stats-grid,.grid4{grid-template-columns:1fr 1fr}
+    .grid3{grid-template-columns:1fr 1fr}
+    .people{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    nav.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(3,8,22,.98);
+      padding:14px 20px 20px;border-bottom:1px solid var(--line)}
+    nav.links.open{display:flex}
+    nav.links a{padding:14px 10px;font-size:1.02rem}
+    #menuBtn{display:block}
+    #calmBtn{margin-left:0}
+  }
+  @media (max-width:680px){
+    section{padding:64px 0}
+    .hero{padding:56px 0 68px}
+    .page-hero{padding:52px 0 40px}
+    .grid2,.grid3,.people,.law-grid{grid-template-columns:1fr}
+    .search{margin-left:0;width:100%}
+    .search input{width:100%}
+    .field{flex:1 1 44%}
+    .field select{width:100%}
+    .story{grid-template-columns:1fr}
+    .story-date{justify-self:start}
+    .podium{grid-template-columns:1fr}
+    .pod.p1{order:-1}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-stats{gap:22px}
+    .btn{width:100%}
+    .cta-row .btn{flex:1 1 100%}
+    #quickExitFab{width:auto}
+    .brand b{white-space:nowrap;font-size:.86rem}
+    #calmBtn{padding:8px 11px;font-size:.8rem}
+  }
+  @media (max-width:480px){
+    .grid4,.stats-grid{grid-template-columns:1fr 1fr;gap:16px}
+    .card{padding:24px}
+  }
+
+  /* ============ FUTURISTIC HUD SYSTEM (no cursor effects) ============ */
+  :root{
+    --bg:#01030d;--panel:rgba(8,20,48,.52);--panel2:rgba(4,10,30,.9);
+    --line:rgba(34,211,238,.28);--line2:rgba(103,232,249,.6);
+    --ink:#f0f7ff;--muted:#b3c6e8;--faint:#86a3cc;
+    --blue:#2563eb;--cyan:#00e5ff;--violet:#a855f7;--yellow:#ffe14d;
+    --grad:linear-gradient(92deg,#00e5ff,#38bdf8 38%,#818cf8 68%,#e879f9);
+    --radius:10px;
+  }
+  body{background:
+    radial-gradient(1000px 560px at 88% -8%,rgba(168,85,247,.20),transparent 60%),
+    radial-gradient(900px 540px at -12% 26%,rgba(0,229,255,.14),transparent 60%),
+    radial-gradient(760px 500px at 50% 112%,rgba(37,99,235,.16),transparent 65%),
+    var(--bg)}
+  h1,h2,.brand b,.stat b,.big-stat b,.hero-stats div b,.story-date b,.pod .rank,.hotline .num{font-family:Orbitron,Sora,sans-serif}
+  h3,.btn,.tab,.arch-btn,.acc-btn{font-family:"Chakra Petch",Manrope,sans-serif}
+  .h2{letter-spacing:.01em;text-shadow:0 0 26px rgba(0,229,255,.18)}
+  .grad-text{background-size:220% 100%;animation:gradFlow 7s linear infinite;filter:drop-shadow(0 0 14px rgba(0,229,255,.35))}
+  @keyframes gradFlow{to{background-position:220% 0}}
+  .kicker{color:#67e8f9;text-shadow:0 0 12px rgba(0,229,255,.55)}
+  .kicker::before{height:2px;box-shadow:0 0 10px rgba(0,229,255,.8)}
+  ::selection{background:#00e5ff;color:#00131f}
+
+  /* ambient: animated cyber-grid floor, circuit traces, scanlines, data streams */
+  .cyber-grid{position:fixed;inset:-60% -20%;z-index:0;pointer-events:none;opacity:.5;
+    background:linear-gradient(rgba(0,229,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.10) 1px,transparent 1px);
+    background-size:64px 64px;transform:perspective(700px) rotateX(58deg) translateY(18%);
+    -webkit-mask-image:linear-gradient(180deg,transparent 34%,#000 78%);mask-image:linear-gradient(180deg,transparent 34%,#000 78%);
+    animation:gridScroll 3.2s linear infinite}
+  @keyframes gridScroll{to{background-position:0 64px,0 0}}
+  .circuit-layer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+    background:
+      repeating-linear-gradient(0deg,transparent 0 118px,rgba(129,140,248,.10) 118px 119px,transparent 119px 240px),
+      repeating-linear-gradient(90deg,transparent 0 158px,rgba(0,229,255,.08) 158px 159px,transparent 159px 320px);
+    animation:circuitPulse 6s ease-in-out infinite}
+  @keyframes circuitPulse{50%{opacity:.28}}
+  .scanlines{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+  body[data-route="support"] .scanlines{opacity:.22}
+  body[data-route="support"] .cyber-grid{opacity:.22}
+  .data-stream{position:fixed;top:0;bottom:0;width:34px;z-index:0;overflow:hidden;pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
+    mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);opacity:.5}
+  .ds-left{left:6px}.ds-right{right:6px}
+  .ds-track{font-family:"JetBrains Mono",monospace;font-size:.72rem;line-height:1.9;color:rgba(0,229,255,.5);
+    text-align:center;white-space:pre;animation:streamFall 30s linear infinite;text-shadow:0 0 8px rgba(0,229,255,.7)}
+  .ds-right .ds-track{color:rgba(216,180,254,.5);animation-direction:reverse;text-shadow:0 0 8px rgba(168,85,247,.7)}
+  @keyframes streamFall{to{transform:translateY(-50%)}}
+  .hud-frame{position:fixed;inset:76px 12px 12px;z-index:85;pointer-events:none}
+  .hf{position:absolute;width:26px;height:26px;border:2px solid rgba(0,229,255,.45);filter:drop-shadow(0 0 6px rgba(0,229,255,.6))}
+  .hf.tl{top:0;left:0;border-right:0;border-bottom:0}.hf.tr{top:0;right:0;border-left:0;border-bottom:0}
+  .hf.bl{bottom:0;left:0;border-right:0;border-top:0}.hf.br{bottom:0;right:0;border-left:0;border-top:0}
+  #net{opacity:.9}
+  body[data-route="support"] #net{opacity:.3}
+  #progress{height:3px;box-shadow:0 0 18px rgba(0,229,255,.95),0 0 4px #fff}
+
+  /* page transition: striped neon wipe */
+  #wipe{background:linear-gradient(115deg,#01061c,#032a44 45%,#1e0650 80%,#01061c)}
+  #wipe::before{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(0,229,255,.14) 0 2px,transparent 2px 90px),
+               repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 5px)}
+  #wipe::after{content:"";position:absolute;top:0;bottom:0;width:3px;right:0;background:#00e5ff;box-shadow:0 0 30px #00e5ff,0 0 80px rgba(168,85,247,.8)}
+  #wipe span{font-family:Orbitron,sans-serif;color:#a5f3fc;text-shadow:0 0 18px rgba(0,229,255,.9);position:relative;z-index:1}
+  .page.active{animation:pageIn .7s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes pageIn{0%{opacity:0;transform:translateY(30px) scale(.992);filter:blur(6px) saturate(1.6)}60%{filter:blur(0) saturate(1.25)}100%{opacity:1;transform:none;filter:none}}
+
+  /* header HUD bar */
+  header{background:linear-gradient(180deg,rgba(2,8,28,.92),rgba(2,6,20,.82));border-bottom:1px solid rgba(0,229,255,.4);
+    box-shadow:0 1px 0 rgba(168,85,247,.35),0 12px 44px rgba(0,0,0,.55),0 0 34px rgba(0,229,255,.10)}
+  .brand-mark{border-radius:6px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+    background:linear-gradient(145deg,rgba(0,229,255,.32),rgba(168,85,247,.28));box-shadow:0 0 26px rgba(0,229,255,.5);
+    animation:markPulse 3.4s ease-in-out infinite}
+  @keyframes markPulse{50%{box-shadow:0 0 40px rgba(168,85,247,.65)}}
+  nav.links a{font-family:"Chakra Petch",sans-serif;letter-spacing:.04em;text-transform:uppercase;font-size:.84rem;border-radius:4px}
+  nav.links a:hover{color:#fff;background:rgba(0,229,255,.10);text-shadow:0 0 12px rgba(0,229,255,.8)}
+  nav.links a.active{color:#67e8f9;text-shadow:0 0 14px rgba(0,229,255,.9)}
+  nav.links a.active::before{content:"[";position:absolute;left:2px;color:#e879f9}
+  nav.links a.active::after{content:"]";left:auto;right:2px;bottom:auto;height:auto;background:none;color:#e879f9}
+  #calmBtn{border-radius:4px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+
+  /* ticker: dark neon marquee */
+  .ticker{background:linear-gradient(90deg,rgba(0,40,60,.92),rgba(30,6,64,.92),rgba(0,40,60,.92));
+    color:#67e8f9;border-block:1px solid rgba(0,229,255,.45);box-shadow:0 0 26px rgba(0,229,255,.18) inset}
+  .ticker span{text-shadow:0 0 12px rgba(0,229,255,.75)}
+
+  /* hero */
+  .hero-grid-bg{background:
+    linear-gradient(rgba(0,229,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.13) 1px,transparent 1px);
+    background-size:52px 52px;animation:heroGrid 5s linear infinite}
+  @keyframes heroGrid{to{background-position:52px 52px}}
+  .hero::after,.page-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,#00e5ff,#e879f9,transparent);box-shadow:0 0 18px rgba(0,229,255,.8)}
+  .page-hero{position:relative;overflow:hidden}
+  .badge{border-radius:4px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+    background:linear-gradient(90deg,rgba(0,229,255,.16),rgba(168,85,247,.16));color:#a5f3fc;
+    box-shadow:0 0 22px rgba(0,229,255,.22),inset 0 0 18px rgba(0,229,255,.12)}
+  .hero h1,.page-hero h1{text-transform:uppercase;letter-spacing:.005em;text-shadow:0 0 34px rgba(56,189,248,.28)}
+  .hero h1 .grad-text,.page-hero h1 .grad-text{animation:gradFlow 7s linear infinite,glitch 4.6s steps(1) infinite}
+  @keyframes glitch{0%,91%,94.5%,100%{transform:none;text-shadow:none}
+    92%{transform:translate(-3px,1px) skewX(-4deg);text-shadow:3px 0 rgba(0,229,255,.9),-3px 0 rgba(232,121,249,.9)}
+    93.5%{transform:translate(3px,-1px);text-shadow:-3px 0 rgba(0,229,255,.9),3px 0 rgba(255,225,77,.85)}}
+  .launched{border-radius:6px;background:linear-gradient(90deg,rgba(52,211,153,.14),rgba(0,229,255,.08));
+    box-shadow:0 0 26px rgba(52,211,153,.18),inset 0 0 22px rgba(52,211,153,.08)}
+  .term-line,.flag-line{border-radius:6px;background:rgba(1,8,24,.88);border-color:rgba(0,229,255,.45);
+    box-shadow:0 0 28px rgba(0,229,255,.16),inset 0 0 24px rgba(0,229,255,.07);position:relative;overflow:hidden}
+  .term-line::after,.flag-line::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px)}
+  .hero-stats div{border-left:2px solid rgba(0,229,255,.55);padding-left:14px}
+  .hero-stats div b{color:#a5f3fc;text-shadow:0 0 16px rgba(0,229,255,.65)}
+
+  /* buttons: angular neon, sheen sweep on hover (position-independent) */
+  .btn{border-radius:6px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+    font-family:"Chakra Petch",sans-serif;letter-spacing:.05em;text-transform:uppercase;font-size:.95rem;position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;transform:skewX(-22deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transition:left .55s ease}
+  .btn:hover::after{left:125%}
+  .btn:hover{transform:translateY(-3px)}
+  .btn:active{transform:translateY(0) scale(.985)}
+  .btn-primary{background:linear-gradient(92deg,#0369a1,#00b8d9 45%,#7c3aed);box-shadow:0 0 30px rgba(0,229,255,.45),0 14px 38px rgba(124,58,237,.35)}
+  .btn-primary:hover{box-shadow:0 0 46px rgba(0,229,255,.7),0 18px 46px rgba(124,58,237,.5)}
+  .btn-ghost{background:rgba(0,229,255,.06);border:1px solid rgba(103,232,249,.65);box-shadow:inset 0 0 20px rgba(0,229,255,.10)}
+  .btn-ghost:hover{border-color:#00e5ff;box-shadow:0 0 30px rgba(0,229,255,.35),inset 0 0 24px rgba(0,229,255,.16)}
+  .btn-mint{box-shadow:0 0 30px rgba(52,211,153,.45)}
+  .btn-exit{box-shadow:0 0 30px rgba(244,63,94,.55)}
+
+  /* 3D orbital hero visual */
+  .orbit-wrap{perspective:900px;transform-style:preserve-3d;animation:orbitSway 9s ease-in-out infinite}
+  @keyframes orbitSway{0%,100%{transform:rotateX(7deg) rotateY(-9deg)}50%{transform:rotateX(-5deg) rotateY(9deg)}}
+  .orbit{border-color:rgba(0,229,255,.5);box-shadow:0 0 22px rgba(0,229,255,.14) inset,0 0 18px rgba(0,229,255,.12)}
+  .orbit.o2{border-color:rgba(232,121,249,.45)}
+  .orbit.o3{border-color:rgba(129,140,248,.55)}
+  .orbit.o4{inset:-4%;border:1px solid rgba(0,229,255,.18);animation-duration:64s;animation-direction:reverse}
+  .orbit.o4 i{background:#e879f9;box-shadow:0 0 18px #e879f9}
+  .ring-3d{position:absolute;inset:6% 0;border:2px solid rgba(0,229,255,.35);border-radius:50%;
+    transform:rotateX(72deg);box-shadow:0 0 26px rgba(0,229,255,.25);animation:ringSpin 14s linear infinite}
+  .ring-3d.r-b{inset:0 6%;border-color:rgba(168,85,247,.4);transform:rotateY(72deg);animation-duration:18s;animation-direction:reverse}
+  @keyframes ringSpin{to{rotate:360deg}}
+  .shield-core{background:radial-gradient(circle at 35% 28%,rgba(0,229,255,.5),rgba(10,10,52,.94) 72%);
+    border-color:rgba(103,232,249,.7);box-shadow:0 0 80px rgba(0,229,255,.5),0 0 140px rgba(168,85,247,.35),inset 0 0 46px rgba(0,229,255,.28)}
+  .chip{border-radius:4px;background:rgba(2,12,34,.82);backdrop-filter:blur(8px);border-color:rgba(103,232,249,.6);
+    box-shadow:0 0 20px rgba(0,229,255,.28);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+  .hud-readout{position:absolute;font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.22em;color:rgba(103,232,249,.85);
+    text-shadow:0 0 10px rgba(0,229,255,.8);animation:readoutBlink 3.8s steps(1) infinite}
+  .hr1{top:-4px;right:2%}.hr2{bottom:-6px;left:2%;color:rgba(216,180,254,.85)}
+  .hr3{top:16px;right:16px}
+  @keyframes readoutBlink{0%,88%,100%{opacity:1}92%{opacity:.25}}
+
+  /* holographic glass panels + HUD corner brackets */
+  .card,.big-stat,.pillar-panel,.arch-panel,.person,.hotline,.pod,.acc,.story,.scan-card,.terminal,.law,.empty{
+    background:linear-gradient(150deg,rgba(0,229,255,.09),rgba(20,16,72,.42) 42%,rgba(168,85,247,.10));
+    backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
+    border:1px solid rgba(103,232,249,.34);border-radius:8px;
+    box-shadow:0 18px 48px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 34px rgba(0,229,255,.05)}
+  .card::before,.card::after,.person::before,.person::after,.big-stat::before,.big-stat::after,
+  .hotline::before,.hotline::after,.pod::before,.pod::after,.pillar-panel::after,.arch-panel::before,.arch-panel::after{
+    content:"";position:absolute;width:20px;height:20px;pointer-events:none;z-index:2;
+    border:2px solid rgba(0,229,255,.75);filter:drop-shadow(0 0 6px rgba(0,229,255,.8));transition:width .35s,height .35s}
+  .card::before,.person::before,.big-stat::before,.hotline::before,.pod::before,.arch-panel::before{top:7px;left:7px;border-right:0;border-bottom:0}
+  .card::after,.person::after,.big-stat::after,.hotline::after,.pod::after,.pillar-panel::after,.arch-panel::after{bottom:7px;right:7px;border-left:0;border-top:0;border-color:rgba(232,121,249,.75);filter:drop-shadow(0 0 6px rgba(232,121,249,.8))}
+  .card:hover::before,.card:hover::after,.person:hover::before,.person:hover::after,
+  .big-stat:hover::before,.big-stat:hover::after,.hotline:hover::before,.hotline:hover::after{width:34px;height:34px}
+  .card,.person,.big-stat,.hotline,.pod{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+  .card:hover,.big-stat:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.85);
+    box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 38px rgba(0,229,255,.28),inset 0 0 40px rgba(0,229,255,.09)}
+  .person:hover{transform:translateY(-5px);border-color:rgba(0,229,255,.85);box-shadow:0 22px 52px rgba(0,0,0,.5),0 0 34px rgba(168,85,247,.3)}
+  .hotline{border-color:rgba(52,211,153,.45)}
+  .hotline:hover{border-color:#34d399;box-shadow:0 22px 52px rgba(0,0,0,.5),0 0 36px rgba(52,211,153,.32)}
+  .hotline::before{border-color:rgba(52,211,153,.8)}
+  .m-icon{border-radius:6px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+    background:linear-gradient(145deg,rgba(0,229,255,.22),rgba(168,85,247,.18));box-shadow:0 0 22px rgba(0,229,255,.25)}
+  .m-num{color:#67e8f9;text-shadow:0 0 10px rgba(0,229,255,.7)}
+  .scan-card{border-radius:8px}
+  .scan-card::after{background:linear-gradient(180deg,transparent,rgba(0,229,255,.22),rgba(0,229,255,.65));box-shadow:0 2px 24px rgba(0,229,255,.8)}
+  .big-stat b{text-shadow:0 0 34px rgba(0,229,255,.4)}
+  .stat b{color:#a5f3fc;text-shadow:0 0 22px rgba(0,229,255,.5)}
+  .stats-band{border-block:1px solid rgba(0,229,255,.35);background:linear-gradient(180deg,rgba(0,60,90,.28),rgba(30,6,64,.22))}
+
+  /* tabs / arch / controls */
+  .tab{border-radius:5px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);letter-spacing:.05em;text-transform:uppercase;font-size:.9rem}
+  .tab:hover{border-color:#00e5ff;box-shadow:0 0 22px rgba(0,229,255,.3)}
+  .tab[aria-selected="true"]{background:linear-gradient(92deg,#0369a1,#00b8d9 45%,#7c3aed);box-shadow:0 0 34px rgba(0,229,255,.5)}
+  .tags span{border-radius:4px;background:rgba(0,229,255,.07);color:#a5f3fc;box-shadow:inset 0 0 14px rgba(0,229,255,.1)}
+  .arch-btn{border-radius:6px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+  .arch-btn:hover{border-color:rgba(0,229,255,.7);color:#fff}
+  .arch-btn[aria-selected="true"]{background:linear-gradient(90deg,rgba(0,229,255,.18),rgba(168,85,247,.14));border-color:#00e5ff;box-shadow:0 0 28px rgba(0,229,255,.28)}
+  .field select,.search input{border-radius:5px;background:rgba(2,10,30,.88);border-color:rgba(103,232,249,.5)}
+  .field select:focus,.search input:focus{outline:2px solid #00e5ff;outline-offset:1px;box-shadow:0 0 24px rgba(0,229,255,.4)}
+  .avatar{background:conic-gradient(from var(--a,0deg),#00e5ff,#818cf8,#e879f9,#00e5ff);box-shadow:0 0 20px rgba(0,229,255,.4);animation:avatarSpin 9s linear infinite}
+  @keyframes avatarSpin{to{filter:hue-rotate(50deg)}}
+  .person .dept{border-radius:3px;color:#a5f3fc}
+
+  /* committee portrait cards: real photos in holographic frames */
+  .people{grid-template-columns:repeat(4,1fr);gap:18px}
+  .person{flex-direction:column;align-items:stretch;padding:12px;gap:0}
+  .person-photo{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;flex:none;
+    border-radius:5px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+    background:linear-gradient(160deg,rgba(0,229,255,.22),rgba(10,16,52,.9) 55%,rgba(168,85,247,.22));
+    box-shadow:inset 0 0 0 1px rgba(103,232,249,.55),0 0 24px rgba(0,229,255,.22)}
+  .person-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .person:hover .person-photo img{transform:scale(1.045)}
+  .person-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,transparent 62%,rgba(1,6,24,.42)),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 5px);
+    box-shadow:inset 0 0 0 1px rgba(103,232,249,.35),inset 0 -26px 34px rgba(0,60,90,.28)}
+  .person-initials{display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 38%,rgba(0,229,255,.28),transparent 58%),
+      linear-gradient(160deg,rgba(0,229,255,.16),rgba(10,16,52,.94) 55%,rgba(168,85,247,.20))}
+  .person-initials i{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-style:normal;
+    font-family:Sora,sans-serif;font-weight:800;font-size:2rem;color:#fff;letter-spacing:.04em;
+    background:#0a1736;box-shadow:0 0 0 2px rgba(103,232,249,.75),0 0 34px rgba(0,229,255,.45),inset 0 0 26px rgba(0,229,255,.18)}
+  .person-body{padding:15px 6px 8px}
+  .person h3{font-size:1.04rem;line-height:1.3}
+  @media (max-width:1080px){.people{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:680px){
+    .people{grid-template-columns:1fr 1fr;gap:12px}
+    .person{padding:9px}
+    .person-body{padding:11px 3px 5px}
+    .person h3{font-size:.92rem}
+    .person .role{font-size:.76rem}
+    .person .meta{font-size:.74rem}
+    .person-initials i{width:72px;height:72px;font-size:1.4rem}
+  }
+  .story-date{border-radius:6px;box-shadow:0 0 30px rgba(0,229,255,.22),inset 0 0 24px rgba(0,229,255,.1)}
+  .acc{border-radius:8px}
+  .acc-btn:hover{color:#a5f3fc;text-shadow:0 0 14px rgba(0,229,255,.6)}
+  .checklist li::before{border-radius:3px;box-shadow:0 0 12px rgba(52,211,153,.35)}
+  .pod.p1{border-color:rgba(255,225,77,.7);box-shadow:0 0 44px rgba(255,225,77,.22),0 24px 56px rgba(0,0,0,.5)}
+  .pod .rank{text-shadow:0 0 24px rgba(0,229,255,.55)}
+  .pod.p1 .rank{text-shadow:0 0 30px rgba(255,225,77,.75)}
+  .terminal{background:rgba(1,6,20,.92);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 44px rgba(0,229,255,.18)}
+  .term-head{background:linear-gradient(90deg,rgba(0,60,90,.6),rgba(30,6,64,.6))}
+  .cmd-chips button{border-radius:4px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+  .cmd-chips button:hover{border-color:#00e5ff;box-shadow:0 0 20px rgba(0,229,255,.35);transform:translateY(-2px)}
+  .vision-text .w.hl{filter:drop-shadow(0 0 12px rgba(0,229,255,.45))}
+  footer{background:linear-gradient(180deg,rgba(2,8,28,.86),rgba(1,3,13,.96));border-top:1px solid rgba(0,229,255,.4);
+    box-shadow:0 -1px 0 rgba(168,85,247,.3),0 -18px 50px rgba(0,229,255,.07)}
+  footer h4{color:#67e8f9;text-shadow:0 0 12px rgba(0,229,255,.6)}
+
+  /* scroll reveal: hologram materialise */
+  .reveal{transform:translateY(30px);filter:blur(5px);transition:opacity .6s ease,transform .65s cubic-bezier(.2,.8,.2,1),filter .6s ease}
+  .reveal.in{transform:none;filter:none}
+
+  @media (max-width:960px){
+    .data-stream{display:none}
+    .hud-frame{display:none}
+    nav.links{background:rgba(2,6,20,.98);border-bottom:1px solid rgba(0,229,255,.45)}
+  }
+  @media (max-width:680px){
+    .hero h1{font-size:clamp(2rem,9.4vw,2.7rem)}
+    .page-hero h1{font-size:clamp(1.9rem,8.6vw,2.6rem)}
+    .orbit-wrap{max-width:360px}
+    .hud-readout{display:none}
+    .hr3{display:block}
+  }
+
+
+  /* ============ ROUNDED UI + ORIGINAL HIERARCHY + ANIMATED ICONS/VIDEO ============ */
+  :root{--radius:28px}
+  .hud-frame{display:none!important}
+  .cyber-grid{opacity:.24}
+  .circuit-layer{opacity:.3}
+  .scanlines{opacity:.22}
+  .brand-mark{border-radius:16px;clip-path:none}
+  nav.links a{border-radius:999px;padding:10px 14px}
+  nav.links a.active{background:rgba(0,229,255,.12);box-shadow:inset 0 0 0 1px rgba(103,232,249,.45)}
+  nav.links a.active::before{content:none}
+  nav.links a.active::after{content:"";left:16px;right:16px;bottom:5px;height:2px;background:var(--grad);border-radius:999px}
+  #calmBtn,#menuBtn{border-radius:999px;clip-path:none}
+  #menuBtn{width:46px;height:46px}
+  .badge{border-radius:999px;clip-path:none;padding:8px 16px}
+  .btn{border-radius:999px;clip-path:none}
+  .chip{border-radius:999px;clip-path:none}
+  .launched{border-radius:20px}
+  .term-line,.flag-line{border-radius:18px}
+  .hero-stats div{border-left:0;background:rgba(6,18,44,.55);border:1px solid rgba(103,232,249,.28);
+    border-radius:20px;padding:14px 20px;backdrop-filter:blur(10px)}
+  .card,.big-stat,.pillar-panel,.arch-panel,.hotline,.pod,.acc,.story,.scan-card,.terminal,.law,.empty{
+    border-radius:28px}
+  .big-stat,.pillar-panel,.arch-panel,.scan-card,.story{border-radius:34px}
+  .card::before,.card::after,.person::before,.person::after,.big-stat::before,.big-stat::after,
+  .hotline::before,.hotline::after,.pod::before,.pod::after,.pillar-panel::after,
+  .arch-panel::before,.arch-panel::after{content:none!important}
+  .m-icon{border-radius:20px 20px 20px 7px;clip-path:none;animation:iconBob 4.6s ease-in-out infinite}
+  .card:nth-child(2n) .m-icon{animation-delay:1.1s}
+  .m-icon svg{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .m-icon svg{transform:scale(1.16) rotate(-6deg)}
+  @keyframes iconBob{50%{transform:translateY(-4px);border-radius:24px 16px 24px 16px}}
+  .tab{border-radius:999px;clip-path:none}
+  .tags span{border-radius:999px}
+  .arch-btn{border-radius:20px;clip-path:none}
+  .field select,.search input{border-radius:16px;min-height:48px}
+  .story-date{border-radius:26px}
+  .checklist li::before{border-radius:9px}
+  .cmd-chips button{border-radius:999px;clip-path:none}
+  .run-btn{border-radius:999px}
+  .pillar-art svg{animation:pillarFloat 6s ease-in-out infinite}
+  @keyframes pillarFloat{50%{transform:translateY(-10px) rotate(2deg)}}
+  .shield-core svg path:last-child{stroke-dasharray:14;animation:checkDraw 3.6s ease-in-out infinite}
+  @keyframes checkDraw{0%{stroke-dashoffset:14}35%,100%{stroke-dashoffset:0}}
+
+  /* animated video background (home hero) */
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;z-index:0;
+    -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 99%);mask-image:linear-gradient(180deg,#000 62%,transparent 99%)}
+  .hero-video-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(1,4,18,.82),rgba(1,4,18,.38) 55%,rgba(1,4,18,.12)),
+               linear-gradient(180deg,rgba(1,4,18,.25),transparent 40%,rgba(1,3,13,.88))}
+  body.calm .hero-video{display:none}
+  @media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+
+  /* ---- committee hierarchy, exactly as buissf.org/committee ---- */
+  .hierarchy{margin-top:8px}
+  .hier-head{display:flex;align-items:center;gap:14px;margin:52px 0 24px}
+  .hier-head:first-child{margin-top:10px}
+  .hier-head h3{font-size:clamp(1.45rem,3vw,2rem);font-weight:800}
+  .hier-head .hier-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(0,229,255,.55),rgba(232,121,249,.25),transparent);border-radius:999px}
+  .hier-count{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.1em;color:#a5f3fc;
+    border:1px solid rgba(103,232,249,.45);border-radius:999px;padding:5px 12px;background:rgba(0,229,255,.07);white-space:nowrap}
+  .dept-icon{position:relative;width:48px;height:48px;flex:none;display:grid;place-items:center;
+    border-radius:17px 17px 17px 6px;border:1px solid rgba(103,232,249,.55);
+    background:linear-gradient(145deg,rgba(0,229,255,.20),rgba(168,85,247,.18));
+    box-shadow:0 0 22px rgba(0,229,255,.22);animation:iconBob 5s ease-in-out infinite}
+  .dept-icon::after{content:"";position:absolute;inset:-6px;border-radius:22px;border:1px solid rgba(0,229,255,.35);
+    animation:iconPing 2.8s ease-out infinite;pointer-events:none}
+  @keyframes iconPing{0%{transform:scale(.86);opacity:.9}70%,100%{transform:scale(1.14);opacity:0}}
+  .dept-icon svg{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .hier-head:hover .dept-icon svg{transform:scale(1.18) rotate(-7deg)}
+  .dept-head{margin:40px 0 20px}
+  .dept-head h4{font-family:"Chakra Petch",Manrope,sans-serif;font-size:1.22rem;font-weight:700;margin:0}
+  .people-exec{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .people-dept{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .person{padding:0;border-radius:28px;aspect-ratio:4/5;isolation:isolate;background:#07122e}
+  .person-photo{position:absolute;inset:0;aspect-ratio:auto;border-radius:28px;clip-path:none;box-shadow:none}
+  .person-photo img{filter:grayscale(1) contrast(1.04);transition:filter .55s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+  .person:hover .person-photo img,.person:focus-within .person-photo img{filter:grayscale(0);transform:scale(1.05)}
+  .person-photo::after{background:linear-gradient(180deg,rgba(1,5,20,.05) 42%,rgba(1,5,20,.55) 68%,rgba(1,5,20,.94) 100%);
+    box-shadow:inset 0 0 0 1px rgba(103,232,249,.22)}
+  .person-body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px}
+  .person .role{color:#fb7185;text-transform:uppercase;letter-spacing:.13em;font-size:.74rem;font-weight:800;
+    text-shadow:0 1px 10px rgba(0,0,0,.8)}
+  .person h3{font-size:1.32rem;margin:5px 0 10px;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+  .person .meta{color:#c7d7f2;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;line-height:1.55;
+    text-shadow:0 1px 8px rgba(0,0,0,.9)}
+  .person .dept{display:none}
+  .person-rank{position:absolute;top:16px;left:16px;z-index:2;font-family:"JetBrains Mono",monospace;
+    font-size:.7rem;font-weight:700;letter-spacing:.12em;color:#dff6ff;background:rgba(2,12,34,.66);
+    border:1px solid rgba(103,232,249,.5);border-radius:999px;padding:5px 11px;backdrop-filter:blur(8px)}
+  @media (max-width:960px){
+    .people-exec,.people-dept{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:680px){
+    .people-exec,.people-dept{grid-template-columns:1fr 1fr;gap:12px}
+    .person{border-radius:22px}
+    .person-photo{border-radius:22px}
+    .person-body{padding:14px}
+    .person h3{font-size:.98rem;margin:4px 0 7px}
+    .person .role{font-size:.62rem}
+    .person .meta{font-size:.6rem}
+    .person-rank{top:10px;left:10px;padding:3px 8px;font-size:.62rem}
+    .hier-head{gap:10px;margin:42px 0 18px}
+    .dept-icon{width:42px;height:42px;border-radius:15px 15px 15px 6px}
+    .hier-count{display:none}
+    .hero-stats div{padding:12px 16px}
+  }
+
+  /* ---- hero atom alignment: centred on the headline, fully inside the hero ---- */
+  .hero-inner{align-items:start}
+  .orbit-wrap{align-self:start;max-width:440px;width:calc(100% - 12px);margin:72px auto 0}
+  .orbit.o4{inset:-3%}
+  .hud-readout.hr1{top:6px}
+  .hud-readout.hr2{bottom:6px}
+  @media (max-width:960px){
+    .hero-inner{gap:44px}
+    .orbit-wrap{margin-top:4px}
+  }
+  @media (max-width:680px){
+    .orbit-wrap{max-width:340px;width:calc(100% - 16px);margin-top:0}
+    .chip{font-size:.68rem;padding:7px 11px}
+  }
+
+  /* ---- hero alignment: frontier + human sides sweep in and lock ---- */
+  @keyframes frontierIn{from{translate:-64px 0;opacity:0}to{translate:0 0;opacity:1}}
+  @keyframes humanIn{from{translate:64px 0;opacity:0}to{translate:0 0;opacity:1}}
+  @keyframes chipInLeft{from{translate:-36px 0;opacity:0}to{translate:0 0;opacity:1}}
+  @keyframes chipInRight{from{translate:36px 0;opacity:0}to{translate:0 0;opacity:1}}
+  @keyframes lockIn{0%{scale:.92}55%{scale:1.06}100%{scale:1}}
+  /* cyan frontier rings sweep in from the left */
+  .orbit{animation:spin 46s linear infinite,frontierIn 1s cubic-bezier(.2,.8,.2,1) .05s both}
+  .orbit.o4{animation:spin 64s linear infinite reverse,frontierIn 1s cubic-bezier(.2,.8,.2,1) .05s both}
+  /* violet/indigo human rings sweep in from the right */
+  .orbit.o2{animation:spin 30s linear infinite reverse,humanIn 1s cubic-bezier(.2,.8,.2,1) .15s both}
+  .orbit.o3{animation:spin 20s linear infinite,humanIn 1s cubic-bezier(.2,.8,.2,1) .25s both}
+  .ring-3d.r-b{animation:ringSpin 18s linear infinite reverse,humanIn 1s cubic-bezier(.2,.8,.2,1) .15s both}
+  /* shield locks once the two sides meet */
+  .shield-core{animation:floaty 5s ease-in-out infinite,lockIn .5s cubic-bezier(.2,.8,.2,1) .85s both}
+  /* chips converge from their own side, staggered */
+  .chip.c1{animation:floaty 6s ease-in-out infinite,chipInLeft .8s cubic-bezier(.2,.8,.2,1) .1s both}
+  .chip.c3{animation:floaty 6s ease-in-out infinite,chipInLeft .8s cubic-bezier(.2,.8,.2,1) .3s both}
+  .chip.c2{animation:floaty 6s ease-in-out infinite,chipInRight .8s cubic-bezier(.2,.8,.2,1) .2s both}
+  .chip.c4{animation:floaty 6s ease-in-out infinite,chipInRight .8s cubic-bezier(.2,.8,.2,1) .4s both}
+
+  /* ---- hero headline readability: natural letterforms, shorter block ---- */
+  .hero h1{font-family:Sora,Manrope,sans-serif;font-size:clamp(2.15rem,4.8vw,3.6rem);
+    font-weight:800;font-stretch:normal;line-height:1.07;letter-spacing:.01em;
+    text-shadow:0 0 22px rgba(56,189,248,.18)}
+  .hero h1 .line:nth-child(4)>span{animation-delay:.42s}
+  @media (max-width:680px){
+    .hero h1{font-size:clamp(1.6rem,8vw,2.5rem);line-height:1.09}
+  }
+
+  /* ---- sponsors / partners: compact logo strip ---- */
+  .sponsors{padding:6px 0 0}
+  .sponsors-panel{position:relative;overflow:hidden;border-radius:32px;padding:24px 26px 26px;
+    border:1px solid rgba(103,232,249,.42);
+    background:
+      radial-gradient(560px 300px at 12% -10%,rgba(0,229,255,.20),transparent 65%),
+      radial-gradient(560px 320px at 92% 112%,rgba(232,121,249,.16),transparent 65%),
+      linear-gradient(155deg,rgba(10,26,64,.88),rgba(5,10,34,.94) 55%,rgba(24,10,58,.9));
+    box-shadow:0 34px 90px rgba(0,0,0,.55),0 0 54px rgba(0,229,255,.14),inset 0 1px 0 rgba(255,255,255,.14)}
+  .sponsors-panel::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(rgba(0,229,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.06) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse 92% 86% at 50% 42%,#000 25%,transparent 80%);
+    mask-image:radial-gradient(ellipse 92% 86% at 50% 42%,#000 25%,transparent 80%)}
+  .sponsors-panel::after{content:"";position:absolute;top:0;left:8%;right:8%;height:2px;border-radius:999px;
+    background:linear-gradient(90deg,transparent,#00e5ff,#e879f9,#ffe14d,transparent);
+    box-shadow:0 0 22px rgba(0,229,255,.85);animation:sponsorGlow 4.5s ease-in-out infinite}
+  @keyframes sponsorGlow{50%{opacity:.45}}
+  .sponsors-head{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px}
+  .sponsors-head .kicker{font-size:.72rem}
+  .sponsors-head .h2{font-size:clamp(1.65rem,3vw,2.15rem);line-height:1.05;margin:6px 0 0}
+  .sponsors-head .lede{font-size:.95rem;max-width:340px;text-align:right}
+  .sponsor-row{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .sponsor-card{--accent:#67e8f9;position:relative;overflow:hidden;border-radius:22px;padding:14px 14px 16px;
+    border:1px solid rgba(148,184,240,.30);text-align:center;
+    background:linear-gradient(155deg,rgba(16,32,72,.78),rgba(6,13,38,.9));
+    box-shadow:0 20px 50px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+  .sponsor-card::before{content:"";position:absolute;left:24px;right:24px;bottom:0;height:3px;border-radius:999px 999px 0 0;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.75;
+    box-shadow:0 0 16px var(--accent);transition:opacity .35s}
+  .sponsor-card::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-65%;
+    transform:skewX(-22deg);pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transition:left .7s ease}
+  .sponsor-card:hover{transform:translateY(-4px);border-color:var(--accent);
+    box-shadow:0 28px 62px rgba(0,0,0,.52),0 0 42px color-mix(in srgb,var(--accent) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.16)}
+  .sponsor-card:hover::before{opacity:1}
+  .sponsor-card:hover::after{left:130%}
+  .sponsor-logo{height:92px;border-radius:16px;background:linear-gradient(180deg,#ffffff,#f3f6fb);
+    display:flex;align-items:center;justify-content:center;padding:6px 12px;overflow:hidden;
+    box-shadow:inset 0 0 0 1px rgba(15,23,42,.07),0 10px 22px rgba(0,0,0,.20)}
+  .sponsor-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:80px;object-fit:contain}
+  .sponsor-logo .logo-tasty{border-radius:5px}
+  .burp-lockup{display:flex;align-items:center;gap:11px}
+  .burp-lockup svg{width:50px;height:50px;flex:none;border-radius:11px}
+  .burp-lockup span{font-family:Sora,Manrope,sans-serif;font-size:clamp(1.05rem,1.7vw,1.32rem);font-weight:800;
+    letter-spacing:-.02em;color:#172033;white-space:nowrap}
+  .pastry-wordmark{font-family:Sora,Manrope,sans-serif;font-size:clamp(1.15rem,1.8vw,1.42rem);font-weight:800;
+    letter-spacing:-.01em;line-height:1.12;color:#4a153f;text-align:center}
+  .sponsor-name{font-size:1.06rem;font-weight:800;margin:13px 0 2px;color:#fff}
+  .sponsor-card p{color:var(--muted);margin:0;font-size:.86rem;line-height:1.4}
+  @media (max-width:960px){
+    .sponsor-row{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .sponsors-panel{border-radius:26px;padding:20px 16px}
+    .sponsors-head{display:block;margin-bottom:14px}
+    .sponsors-head .lede{text-align:left;margin-top:6px;font-size:.9rem}
+    .sponsor-row{gap:10px}
+    .sponsor-card{border-radius:18px;padding:10px 10px 12px}
+    .sponsor-logo{height:78px;border-radius:14px;padding:6px 8px}
+    .sponsor-logo img{max-height:66px}
+    .burp-lockup{gap:8px}
+    .burp-lockup svg{width:38px;height:38px;border-radius:9px}
+    .burp-lockup span{font-size:.95rem}
+    .pastry-wordmark{font-size:1.05rem}
+    .sponsor-name{font-size:.98rem;margin-top:10px}
+    .sponsor-card p{font-size:.78rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sponsors-panel::after{animation:none}
+    .sponsor-card::after{display:none}
+  }
+
+  /* ============ FLUID FULL-WIDTH LAYOUT ============
+     No fixed-width container: content spans the whole screen at every
+     size, held off the edges only by a fluid gutter that grows with
+     the viewport. Text measures stay readable; grids, hero and type
+     scale up so wide screens are filled, not just stretched. */
+  :root{--gutter:clamp(18px,3.4vw,64px)}
+  .wrap{width:100%;max-width:none;margin:0;padding-inline:var(--gutter)}
+  .nav{width:100%;max-width:none;margin:0;padding-inline:var(--gutter)}
+  img,svg,video{max-width:100%}
+  :where(.grid2,.grid3,.grid4,.people-exec,.people-dept,.sponsor-row,
+    .stats-grid,.split,.arch,.pillar-panel,.foot-grid,.podium,.hero-inner)>*{min-width:0}
+  .grid2,.grid3,.grid4,.people-exec,.people-dept,.stats-grid{gap:clamp(18px,1.6vw,30px)}
+  .split{gap:clamp(40px,4.5vw,88px)}
+  .card p,.acc-panel p{max-width:68ch}
+  .lede{max-width:780px}
+  .vision-text{max-width:min(1080px,100%)}
+  .page-hero h1{max-width:1100px}
+  /* side data streams only where there is real margin for them */
+  @media (max-width:1400px){.data-stream{display:none}}
+  @media (min-width:961px){
+    .hero-inner{gap:clamp(48px,4vw,88px)}
+    .orbit-wrap{max-width:clamp(440px,32vw,600px)}
+    p.sub,.launched{max-width:640px}
+  }
+  @media (min-width:1280px){
+    .hero h1{font-size:clamp(3.6rem,4vw,4.5rem)}
+    .page-hero h1{font-size:clamp(4rem,4.4vw,4.6rem)}
+    .h2{font-size:clamp(3rem,3.4vw,3.7rem)}
+    .sponsors-head .h2{font-size:clamp(2.15rem,2.6vw,2.6rem)}
+    .pillar-art svg{width:min(300px,60vw)}
+    section{padding:clamp(88px,6.5vw,120px) 0}
+    .hero{padding:clamp(76px,5.5vw,104px) 0 clamp(88px,6vw,116px)}
+    .sponsors{padding-top:6px}
+  }
+
+  /* ---- sponsors: more curved, equal cards, softer presentation ---- */
+  .sponsors-panel{border-radius:44px;padding:clamp(24px,2.6vw,40px)}
+  .sponsors-head .lede{max-width:420px}
+  .sponsor-row{gap:clamp(14px,1.4vw,22px);align-items:stretch}
+  .sponsor-card{display:flex;flex-direction:column;height:100%;border-radius:32px;
+    padding:18px 18px 20px;
+    border-color:color-mix(in srgb,var(--accent) 34%,rgba(148,184,240,.30));
+    background:
+      radial-gradient(240px 130px at 50% -30px,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),
+      linear-gradient(155deg,rgba(16,32,72,.78),rgba(6,13,38,.9))}
+  .sponsor-card::before{left:32px;right:32px}
+  .sponsor-logo{flex:none;height:clamp(92px,6.5vw,120px);border-radius:24px;padding:8px 14px}
+  .sponsor-logo img{max-height:104px}
+  .sponsor-logo .logo-tasty{border-radius:12px}
+  .burp-lockup svg{border-radius:14px}
+  .sponsor-card p{margin-top:auto;padding-top:2px}
+  @media (max-width:560px){
+    .sponsors-panel{border-radius:34px;padding:22px 16px}
+    .sponsor-card{border-radius:26px;padding:12px 12px 14px}
+    .sponsor-logo{height:82px;border-radius:20px;padding:6px 10px}
+    .sponsor-logo img{max-height:70px}
+  }
+
+</style>
+</head>
+<body data-route="home">
+<div id="progress"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="cyber-grid" aria-hidden="true"></div>
+<div class="circuit-layer" aria-hidden="true"></div>
+<div class="data-stream ds-left" aria-hidden="true"><div class="ds-track"></div></div>
+<div class="data-stream ds-right" aria-hidden="true"><div class="ds-track"></div></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="hud-frame" aria-hidden="true"><i class="hf tl"></i><i class="hf tr"></i><i class="hf bl"></i><i class="hf br"></i></div>
+<div id="wipe" aria-hidden="true"><span id="wipeLabel">BU ISSF</span></div>
+<p id="routeAnnouncer" class="mono" aria-live="polite" style="position:absolute;left:-9999px"></p>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#/" aria-label="BU ISSF home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 4.5 5v6c0 5 3.2 8.4 7.5 10.5C16.3 19.4 19.5 16 19.5 11V5L12 2.5Z"/><path d="m8.8 11.6 2.2 2.2 4.2-4.4" stroke="#22d3ee" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>Intelligent Systems</b><span>and Security Forum</span></span>
+    </a>
+    <button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="links" id="navLinks" aria-label="Main">
+      <a href="#/" data-nav="home" class="active">Home</a>
+      <a href="#/about/mission-vision" data-nav="mission">Mission &amp; Vision</a>
+      <a href="#/support" data-nav="support">Support Sanctuary</a>
+      <a href="#/committee" data-nav="committee">Committee</a>
+      <a href="#/event" data-nav="event">Event</a>
+    </nav>
+    <button id="calmBtn" aria-pressed="false" title="Stop animations and motion">◐ Calm mode</button>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<main id="main">
+
+<!-- ================= PAGE 1 · HOME  /  ================= -->
+<div class="page active" data-page="home">
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/aurora-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/aurora-network.mp4" type="video/mp4"></video>
+    <div class="hero-video-shade" aria-hidden="true"></div>
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div>
+        <span class="badge"><i></i>BARISHAL UNIVERSITY · BU ISSF · <span class="route-tag">/</span></span>
+        <h1>
+          <span class="line"><span>Securing the</span></span>
+          <span class="line"><span>Digital Frontier.</span></span>
+          <span class="line"><span class="grad-text">Protecting the</span></span>
+          <span class="line"><span class="grad-text">Human Experience.</span></span>
+        </h1>
+        <p class="sub">The Barishal University Intelligent Systems &amp; Security Forum bridges advanced AI security research and trauma-informed cyber defense — building proactive defenders and a safe, anonymous sanctuary for digital victims.</p>
+        <div class="launched" role="status">
+          <span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);flex:none"></span>
+          <b>We are live.</b>
+          <span style="color:var(--muted)">The Sanctuary is open.</span>
+        </div>
+        <div class="term-line" aria-hidden="true"><span class="prompt">issf@bu:~$</span> <span id="typed"></span><span class="caret"></span></div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#/support">Emergency Helplines &amp; Guides →</a>
+          <a class="btn btn-ghost" href="#/about/mission-vision">Explore Our Research &amp; Mission</a>
+        </div>
+        <div class="hero-stats">
+          <div><b data-count="3">3</b><span>Core pillars</span></div>
+          <div><b data-count="22">22</b><span>Founding members</span></div>
+          <div><b data-count="2030" data-plain="1">2030</b><span>Ultimate goal year</span></div>
+        </div>
+      </div>
+      <div class="orbit-wrap" aria-hidden="true">
+        <div class="orbit"><i></i></div>
+        <div class="orbit o2"><i></i></div>
+        <div class="orbit o3"><i></i></div>
+        <div class="orbit o4"><i></i></div>
+        <div class="ring-3d r-a"></div><div class="ring-3d r-b"></div>
+        <span class="hud-readout hr1">SYS // ONLINE</span><span class="hud-readout hr2">GRID 23.70N 90.35E</span>
+        <div class="shield-core">
+          <svg width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.3" stroke-linejoin="round"><path d="M12 2.5 4.5 5v6c0 5 3.2 8.4 7.5 10.5C16.3 19.4 19.5 16 19.5 11V5L12 2.5Z"/><path d="m8.6 11.7 2.3 2.3 4.5-4.7" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <span class="chip c1">AI SECURITY</span>
+        <span class="chip c2">RED TEAM</span>
+        <span class="chip c3">TRAUMA-INFORMED</span>
+        <span class="chip c4">CRYPTOGRAPHY</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sponsors" aria-labelledby="sponsorsHeading">
+    <div class="wrap">
+      <div class="sponsors-panel reveal">
+        <div class="sponsors-head">
+          <div>
+            <p class="kicker">Powered by our partners</p>
+            <h2 class="h2" id="sponsorsHeading">Our <span class="grad-text">Sponsors</span></h2>
+          </div>
+          <p class="lede">Meet the partners standing behind the forum.</p>
+        </div>
+
+        <div class="sponsor-row">
+          <article class="sponsor-card" style="--accent:#34d399">
+            <div class="sponsor-logo">
+              <img src="assets/sponsors/byte-capsule.png" alt="Byte Capsule logo" width="128" height="128" decoding="async">
+            </div>
+            <h3 class="sponsor-name">Byte Capsule</h3>
+            <p>Cybersecurity learning partner</p>
+          </article>
+
+          <article class="sponsor-card" style="--accent:#f87171">
+            <div class="sponsor-logo">
+              <img class="logo-tasty" src="assets/sponsors/tasty-treat.jpg" alt="Tasty Treat logo" width="400" height="160" decoding="async">
+            </div>
+            <h3 class="sponsor-name">Tasty Treat</h3>
+            <p>Bakery &amp; fast food &middot; PRAN-RFL</p>
+          </article>
+
+          <article class="sponsor-card" style="--accent:#fb923c">
+            <div class="sponsor-logo">
+              <span class="burp-lockup">
+                <svg viewBox="0 0 24 24" fill="#FF6633" aria-hidden="true" focusable="false"><path d="M0 0v24h24V0Zm11.063 3.357h1.874v2.756L10.41 9.2h2.527v3.748h4.579l-4.578 5.592v2.104h-1.876v-2.758l2.528-3.086h-2.527V11.05h-4.58l4.58-5.592Z"/></svg>
+                <span>Burp Suite</span>
+              </span>
+            </div>
+            <h3 class="sponsor-name">Burp Suite</h3>
+            <p>Web security testing &middot; PortSwigger</p>
+          </article>
+
+          <article class="sponsor-card" style="--accent:#e879f9">
+            <div class="sponsor-logo">
+              <span class="pastry-wordmark">Pastry Queen</span>
+            </div>
+            <h3 class="sponsor-name">Pastry Queen</h3>
+            <p>Local bakery &amp; pastry sponsor</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="kicker">Beyond Traditional Cybersecurity</p>
+        <h2 class="h2">Most security protects the machine. <span class="grad-text">We protect the person.</span></h2>
+        <p>Most cybersecurity initiatives focus solely on the machine. At BU ISSF, we focus on the intersection of human psychology and systemic vulnerabilities.</p>
+        <p>We are the first student-led forum at the University of Barishal to merge offensive security research — red team analysis, cryptographic protocols, and AI security frameworks — with a dedicated, trauma-informed victim support architecture.</p>
+        <p><strong>We do not just analyze threats; we actively de-escalate digital crises, ensuring technology serves as a tool for empowerment, not exploitation.</strong></p>
+      </div>
+      <div class="scan-card reveal d1" aria-hidden="true">
+        <svg width="300" height="300" viewBox="0 0 200 200" fill="none" stroke="rgba(96,165,250,.4)" stroke-width="7" stroke-linecap="round">
+          <path d="M100 22a78 78 0 0 1 78 78"/><path d="M22 100a78 78 0 0 1 20-52"/>
+          <path d="M100 44a56 56 0 0 1 56 56c0 22-4 40-12 56"/><path d="M44 100a56 56 0 0 1 14-38"/>
+          <path d="M100 66a34 34 0 0 1 34 34c0 26-6 46-16 64"/><path d="M66 100a34 34 0 0 1 8-21"/>
+          <path d="M100 88a12 12 0 0 1 12 12c0 24-4 44-12 62"/>
+        </svg>
+        <svg style="position:absolute" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.5 4.5 5v6c0 5 3.2 8.4 7.5 10.5C16.3 19.4 19.5 16 19.5 11V5L12 2.5Z"/><path d="m8.6 11.7 2.3 2.3 4.5-4.7" stroke-linecap="round"/></svg>
+        <span class="scan-tag">IDENTITY · VERIFYING HUMAN FIRST</span><span class="hud-readout hr3">BIO-SCAN · ACTIVE</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">Our Mission</p>
+      <h2 class="h2 reveal">Four ways we <span class="grad-text">defend.</span></h2>
+      <p class="lede reveal">To engineer a secure digital ecosystem through cutting-edge AI and cybersecurity research, a new generation of proactive defenders, and an accessible, trauma-informed sanctuary.</p>
+      <div class="grid2" style="margin-top:38px">
+        <article class="card reveal"><span class="m-num">/01</span>
+          <div class="m-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round"><path d="M9 3a4 4 0 0 0-4 4c-1.7.6-3 2.2-3 4.2C2 13.4 3.4 15 5.2 15.5A4.5 4.5 0 0 0 9 20.5V3Z"/><path d="M15 3a4 4 0 0 1 4 4c1.7.6 3 2.2 3 4.2 0 2.2-1.4 3.8-3.2 4.3A4.5 4.5 0 0 1 15 20.5V3Z"/><path d="M9 8h6M9 13h6"/></svg></div>
+          <h3>Proactive Skill Development</h3>
+          <p>Transforming technology users into active cyber defenders through gamified simulations, penetration testing labs, and hands-on skill modules.</p>
+        </article>
+        <article class="card reveal d1"><span class="m-num">/02</span>
+          <div class="m-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.5 4.5 5v6c0 5 3.2 8.4 7.5 10.5C16.3 19.4 19.5 16 19.5 11V5L12 2.5Z"/><path d="M12 15.5s-3-1.9-3-4a1.8 1.8 0 0 1 3-1.3 1.8 1.8 0 0 1 3 1.3c0 2.1-3 4-3 4Z" stroke-linecap="round"/></svg></div>
+          <h3>Trauma-Informed Support</h3>
+          <p>Operating a secure, zero-trace digital sanctuary with immediate legal guidance, evidence preservation protocols, and directory access for victims of cyber harassment and deepfakes.</p>
+        </article>
+        <article class="card reveal"><span class="m-num">/03</span>
+          <div class="m-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2M14 4c3-2 7-2 7-2s0 4-2 7l-8 8H6v-5l8-8Z"/><circle cx="15" cy="9" r="2"/></svg></div>
+          <h3>Advanced Research Innovation</h3>
+          <p>Leading academic exploration in intelligent systems — Transformer model mechanics, quantum-classical neural networks, and robust security architectures.</p>
+        </article>
+        <article class="card reveal d1"><span class="m-num">/04</span>
+          <div class="m-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-2-1.6-4.5-2-8-2v16c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V3c-3.5 0-6 .4-8 2Z"/><path d="M12 5v16"/></svg></div>
+          <h3>Community Resilience</h3>
+          <p>Translating complex cyber laws and rights into accessible, actionable knowledge so everyone understands their digital rights.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="vision" style="padding-top:20px">
+    <div class="wrap">
+      <p class="kicker">Our Vision</p>
+      <p class="vision-text" id="visionText">To establish a world-class standard for digital safety and intelligent systems research in Bangladesh — where advanced technological innovation is matched by an equally advanced framework of human empathy and proactive digital defense.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">Explore the forum</p>
+      <h2 class="h2 reveal">Five pages. <span class="grad-text">One sanctuary.</span></h2>
+      <div class="grid4" style="margin-top:34px">
+        <a class="card reveal" href="#/about/mission-vision"><span class="route-tag">/about/mission-vision</span><h3 style="margin-top:12px">Mission &amp; Vision</h3><p>The threat, the Bangladesh context, and the Trimodal Initiative.</p><span class="go">Enter →</span></a>
+        <a class="card reveal d1" href="#/support"><span class="route-tag">/support</span><h3 style="margin-top:12px">Support Sanctuary</h3><p>Hotlines, evidence guides, and your legal rights — in a safe space.</p><span class="go">Enter →</span></a>
+        <a class="card reveal d2" href="#/committee"><span class="route-tag">/committee</span><h3 style="margin-top:12px">Committee</h3><p>The 22 founding minds behind the sanctuary. Search the roster.</p><span class="go">Enter →</span></a>
+        <a class="card reveal d3" href="#/event"><span class="route-tag">/event</span><h3 style="margin-top:12px">Event</h3><p>Introduction to CTF Workshop with Byte Capsule. Top 3 take prizes.</p><span class="go">Enter →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">Try it yourself</p>
+      <h2 class="h2 reveal">Talk to the <span class="grad-text">forum terminal.</span></h2>
+      <p class="lede reveal" style="margin-bottom:30px">Type <span class="mono" style="color:var(--cyan)">help</span> — or tap a command. Try <span class="mono" style="color:var(--cyan)">goto support</span> to jump pages.</p>
+      <div class="terminal reveal">
+        <div class="term-head"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>issf@barishal-university — zsh</span></div>
+        <div class="term-body" id="termBody" aria-live="polite"></div>
+        <form class="term-form" id="termForm">
+          <span class="prompt">issf@bu:~$</span>
+          <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command…" aria-label="Terminal command">
+          <button class="run-btn" type="submit">Run ↵</button>
+        </form>
+      </div>
+      <div class="cmd-chips" id="cmdChips"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= PAGE 2 · MISSION & VISION  /about/mission-vision ================= -->
+<div class="page" data-page="mission">
+  <section class="page-hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker">Mission &amp; Vision · <span class="route-tag">/about/mission-vision</span></p>
+      <h1>Defining the Future of <span class="grad-text">Digital Empathy</span> and Cyber Defense.</h1>
+      <p class="sub">The threat is no longer just technical — it is psychological, gendered, and powered by AI. This is why BU ISSF exists, and how we are built to answer it.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#/support">Visit the Support Sanctuary →</a>
+        <a class="btn btn-ghost" href="#/committee">Meet the Committee</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <p class="kicker reveal">The threat, in numbers</p>
+      <h2 class="h2 reveal">AI made the attack <span class="grad-text">personal.</span></h2>
+      <div class="grid2" style="margin-top:34px">
+        <div class="big-stat reveal">
+          <b class="grad-text">+<span data-count="1300">1,300</span>%</b>
+          <p>Surge in AI fraud attempts — deepfake voices, cloned faces, and synthetic identities turned against ordinary people and identity systems.</p>
+        </div>
+        <div class="big-stat reveal d1">
+          <b class="grad-text"><span data-count="98">98</span>%</b>
+          <p>Of deepfakes online are non-consensual intimate imagery (NCII) — explicit content created to harass, shame, and silence, overwhelmingly targeting women.</p>
+        </div>
+      </div>
+      <p class="src-note">// threat figures as cited by BU ISSF — Mission &amp; Vision</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">The Bangladesh context</p>
+      <h2 class="h2 reveal">Why here. <span class="grad-text">Why now.</span></h2>
+      <div class="grid3" style="margin-top:34px">
+        <article class="card reveal"><span class="m-num">CTX /01</span>
+          <h3>The Gender Divide</h3>
+          <p>Digital access has expanded faster than digital safety. Women and girls coming online face a disproportionate share of harassment, impersonation, and image-based abuse — with the fewest safe places to turn.</p>
+        </article>
+        <article class="card reveal d1"><span class="m-num">CTX /02</span>
+          <h3>The Reality of Harassment</h3>
+          <p>Victims often do not know where to report, what evidence to keep, or that dedicated help exists — including the Police Cyber Support for Women. Silence protects the harasser, not the victim.</p>
+          <p style="margin-top:14px"><a href="#/support" style="color:var(--cyan);font-weight:800;text-decoration:none">See the hotlines →</a></p>
+        </article>
+        <article class="card reveal d2"><span class="m-num">CTX /03</span>
+          <h3>The Psychological Toll</h3>
+          <p>Cyber victimization is not a technical inconvenience. Shame, fear, and helplessness follow victims offline — which is why every BU ISSF system is designed to de-escalate first and never re-traumatize.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">The Trimodal Initiative</p>
+      <h2 class="h2 reveal">Engineering. Education. <span class="grad-text">Empathy.</span></h2>
+      <p class="lede reveal">True digital security needs all three. Tap a pillar to explore how BU ISSF operates.</p>
+      <div class="tabs" role="tablist" aria-label="Three pillars">
+        <button class="tab" role="tab" aria-selected="true" data-pillar="0">01 · The Sanctuary</button>
+        <button class="tab" role="tab" aria-selected="false" data-pillar="1">02 · The Vanguard</button>
+        <button class="tab" role="tab" aria-selected="false" data-pillar="2">03 · The Innovation</button>
+      </div>
+      <div class="pillar-panel" id="pillarPanel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">Where we are going</p>
+      <h2 class="h2 reveal">Mission. Vision. <span class="grad-text">2030.</span></h2>
+      <div class="grid3" style="margin-top:34px">
+        <article class="card reveal">
+          <div class="m-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#38bdf8"/></svg></div>
+          <h3>Our Mission</h3>
+          <p>To engineer a secure digital ecosystem through cutting-edge AI and cybersecurity research, a new generation of proactive defenders, and an accessible, trauma-informed sanctuary for victims of cyber harassment.</p>
+        </article>
+        <article class="card reveal d1">
+          <div class="m-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Our Vision</h3>
+          <p>To establish a world-class standard for digital safety and intelligent systems research in Bangladesh — where advanced technological innovation is matched by an equally advanced framework of human empathy and proactive digital defense.</p>
+        </article>
+        <article class="card reveal d2">
+          <div class="m-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg></div>
+          <h3>Ultimate Goal · By 2030</h3>
+          <p>Eradicate the stigma and helplessness of cyber victimization in Bangladesh: every student in our network equipped with enterprise-grade cybersecurity skills, and every digital victim finding immediate, actionable, safe pathways to justice and recovery.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">The architecture</p>
+      <h2 class="h2 reveal">Five units. <span class="grad-text">One system.</span></h2>
+      <p class="lede reveal">Select a unit to see what it owns.</p>
+      <div class="arch">
+        <div class="arch-list" role="tablist" aria-label="Forum architecture" id="archList"></div>
+        <div class="arch-panel" id="archPanel" role="tabpanel"></div>
+      </div>
+      <div class="cta-row reveal" style="margin-top:40px">
+        <a class="btn btn-primary" href="#/committee">Meet the people behind it →</a>
+        <a class="btn btn-ghost" href="#/event">See the CTF Workshop</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PAGE 3 · SUPPORT  /support ================= -->
+<div class="page" data-page="support">
+  <section class="page-hero support-hero">
+    <div class="wrap">
+      <p class="kicker" style="color:var(--mint)">Support Sanctuary · <span class="route-tag">/support</span></p>
+      <h1>Victim Support <span style="color:var(--mint)">Sanctuary</span></h1>
+      <p class="safe-line">You are in a safe space.</p>
+      <p class="sub">No judgment. No rush. Nothing here asks who you are. Below are the hotlines and guides that can help right now — use only what feels right, at your pace.</p>
+      <div class="cta-row">
+        <button class="btn btn-exit" type="button" data-quick-exit>Quick Exit — leave this page now</button>
+        <button class="btn btn-mint" type="button" data-calm-toggle>◐ Calm mode — stop all motion</button>
+      </div>
+      <p class="src-note" style="margin-top:20px">Quick Exit instantly replaces this page. You can also press the Esc key. Calm mode stops every animation on the site.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <p class="kicker reveal" style="color:var(--mint)">Emergency hotlines</p>
+      <h2 class="h2 reveal">People who can <span style="color:var(--mint)">help now.</span></h2>
+      <div class="grid2" style="margin-top:34px">
+        <article class="hotline reveal">
+          <span class="n">HOTLINE /01 · EMERGENCY</span>
+          <h3>National Emergency</h3>
+          <p>For immediate danger or any emergency, anywhere in Bangladesh. Free, 24/7.</p>
+          <a class="num" href="tel:999">999</a>
+        </article>
+        <article class="hotline reveal d1">
+          <span class="n">HOTLINE /02 · FOR WOMEN</span>
+          <h3>Police Cyber Support for Women</h3>
+          <p>Dedicated police support for women facing cyber harassment, blackmail, or image-based abuse.</p>
+          <a class="num" href="tel:01320000888">0132000-0888</a><br>
+          <a class="mail" href="mailto:cybersupport.women@police.gov.bd">cybersupport.women@police.gov.bd</a>
+        </article>
+        <article class="hotline reveal">
+          <span class="n">HOTLINE /03 · CYBER CRIME</span>
+          <h3>CID Cyber Police Center</h3>
+          <p>The Criminal Investigation Department's center for reporting cyber crime.</p>
+          <a class="num" href="tel:01320010148">0132-0010148</a>
+        </article>
+        <article class="hotline reveal d1">
+          <span class="n">HOTLINE /04 · TELECOM</span>
+          <h3>BTRC Hotline</h3>
+          <p>Bangladesh Telecommunication Regulatory Commission — for telecom and online service complaints.</p>
+          <a class="num" href="tel:100">100</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal" style="color:var(--mint)">Guides</p>
+      <h2 class="h2 reveal">Clear steps, <span style="color:var(--mint)">in plain language.</span></h2>
+      <p class="lede reveal" style="margin-bottom:30px">Open only the guide you need. Nothing here is tracked by the forum.</p>
+
+      <div class="acc reveal">
+        <button class="acc-btn" type="button" aria-expanded="false">Digital Evidence Checklist <span class="chev">+</span></button>
+        <div class="acc-panel">
+          <p>Before blocking or deleting anything, preserve proof. Screenshots can be challenged — originals and links are stronger.</p>
+          <ul class="checklist">
+            <li>Take screenshots showing the content, the account name / profile URL, and the date and time.</li>
+            <li>Copy and save the direct links (URLs) to posts, profiles, and messages — not just images of them.</li>
+            <li>Keep original files unedited; store copies in two places (for example, your device and a trusted person's).</li>
+            <li>Write down a short timeline: what happened, when, and who was involved.</li>
+            <li>Save threatening messages, call logs, and any payment or blackmail demands.</li>
+            <li>Do not reply to or negotiate with the harasser once evidence is saved — report instead.</li>
+            <li>Bring this evidence when you contact a hotline above; it makes action faster.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc reveal">
+        <button class="acc-btn" type="button" aria-expanded="false">Your Legal Rights <span class="chev">+</span></button>
+        <div class="acc-panel">
+          <p>What is happening to you may be a crime under Bangladeshi law. You have the right to report it and to be treated with dignity.</p>
+          <div class="law-grid">
+            <div class="law"><b>Cyber Security Act / Cyber Protection Ordinance 2025</b>
+              Sections 21, 24, 25, and 29 address offences including identity fraud, cyber harassment, and offences against women and children committed through digital means.</div>
+            <div class="law"><b>Pornography Control Act 2012</b>
+              Section 8(2) criminalizes capturing, creating, or spreading intimate images or video without consent — including threats to do so.</div>
+          </div>
+          <p style="margin-top:16px">You do not need to know the exact section to report. Describe what happened to the Police Cyber Support for Women (<a href="tel:01320000888">0132000-0888</a>) or the CID Cyber Police Center (<a href="tel:01320010148">0132-0010148</a>) and let them guide the legal path.</p>
+        </div>
+      </div>
+
+      <div class="acc reveal">
+        <button class="acc-btn" type="button" aria-expanded="false">StopNCII &amp; Deepfake Prevention <span class="chev">+</span></button>
+        <div class="acc-panel">
+          <p><a href="https://stopncii.org" target="_blank" rel="noopener">StopNCII.org</a> is a free tool for adults whose intimate images have been shared, or who fear they will be. It creates a digital fingerprint (hash) of the image on your own device — the image itself is never uploaded — and partner platforms use that fingerprint to detect and block the image from being shared.</p>
+          <ul class="checklist">
+            <li>You need the image or video file on your device to create its fingerprint.</li>
+            <li>The fingerprint cannot be turned back into the image, and StopNCII never sees the image.</li>
+            <li>It works preventively too — before anything is posted.</li>
+            <li>For deepfakes of you, report the content on the platform as non-consensual imagery and keep evidence using the checklist above.</li>
+          </ul>
+          <p style="margin-top:16px"><a href="https://stopncii.org" target="_blank" rel="noopener">Open StopNCII.org →</a></p>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-top:34px;border-color:rgba(52,211,153,.4)">
+        <h3>Prefer to talk to the forum?</h3>
+        <p>The BU ISSF Sanctuary team can help you understand your options and connect you to the right hotline. Reach us at <a href="mailto:issf.barishaluniversity@gmail.com" style="color:#a7f3d0;font-weight:800">issf.barishaluniversity@gmail.com</a> or <a href="tel:+8801797441617" style="color:#a7f3d0;font-weight:800">+880 1797 441617</a>.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PAGE 4 · COMMITTEE  /committee ================= -->
+<div class="page" data-page="committee">
+  <section class="page-hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker">Committee · <span class="route-tag">/committee</span></p>
+      <h1>The Minds Behind <span class="grad-text">the Sanctuary</span></h1>
+      <p class="sub">Founding Adhoc Committee (2026) — 22 people: a 6-member Executive Core and 16 department leads building BU ISSF from the ground up.</p>
+      <div class="hero-stats" style="margin-top:8px">
+        <div><b data-count="22">22</b><span>Founding members</span></div>
+        <div><b data-count="6">6</b><span>Executive Core</span></div>
+        <div><b data-count="9">9</b><span>Departments</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <p class="kicker reveal">Founding Adhoc Committee · 2026</p>
+      <h2 class="h2 reveal">Executive Core first, <span class="grad-text">then every department.</span></h2>
+      <div class="controls">
+        <div class="field">
+          <label for="deptFilter">Department</label>
+          <select id="deptFilter">
+            <option value="all">All departments</option>
+            <option value="Executive Core">Executive Core</option>
+            <option value="Information Technology (IT)">Information Technology (IT)</option>
+            <option value="Public Relations (PR)">Public Relations (PR)</option>
+            <option value="Marketing &amp; Sponsorship">Marketing &amp; Sponsorship</option>
+            <option value="Event Management">Event Management</option>
+            <option value="Content">Content</option>
+            <option value="Innovation &amp; Projects">Innovation &amp; Projects</option>
+            <option value="Research">Research</option>
+            <option value="Capture The Flag (CTF)">Capture The Flag (CTF)</option>
+            <option value="Campaign &amp; Support">Campaign &amp; Support</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="roleFilter">Role</label>
+          <select id="roleFilter"><option value="all">All roles</option></select>
+        </div>
+        <div class="search">
+          <label for="peopleSearch" style="font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)">Search</label>
+          <input id="peopleSearch" type="search" placeholder="Name, role, or department…" aria-label="Search committee members">
+        </div>
+      </div>
+      <div class="hierarchy" id="peopleGrid"></div>
+      <p class="src-note" id="peopleCount" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">How it all began</p>
+      <h2 class="h2 reveal">One meeting. <span class="grad-text">A movement.</span></h2>
+      <div class="story reveal" style="margin-top:34px">
+        <div class="story-date"><b>04</b><span>AUGUST 2026</span></div>
+        <div>
+          <h3 style="font-size:1.5rem;margin-bottom:14px">The first meeting — 4 August 2026</h3>
+          <p>It began with a single shared vision: a platform that did not just understand machines, but fiercely protected the people using them.</p>
+          <p>After late-night discussions over text, the founding committee held its first official offline meeting on campus on 4 August 2026. Roles were claimed, departments were drawn up, and the Trimodal Initiative — Sanctuary, Vanguard, Innovation — took shape.</p>
+          <p style="margin:0">An idea became a movement. Two months later, on 12 October 2026, BU ISSF opened its doors.</p>
+        </div>
+      </div>
+      <div class="cta-row reveal" style="margin-top:36px">
+        <a class="btn btn-primary" href="#/about/mission-vision">Read the mission they signed up for →</a>
+        <a class="btn btn-ghost" href="#/event">See their flagship event</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PAGE 5 · EVENT  /event ================= -->
+<div class="page" data-page="event">
+  <section class="page-hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker">Event · <span class="route-tag">/event</span></p>
+      <h1>Introduction to <span class="grad-text">CTF Workshop</span></h1>
+      <p class="sub">Join our flagship event designed for the next generation of security researchers and ethical hackers.</p>
+      <div class="tags" style="margin-bottom:30px">
+        <span>PARTNER · BYTE CAPSULE</span><span>OCTOBER 2026</span><span>UNIVERSITY OF BARISHAL STUDENTS ONLY</span><span>PRIZES · TOP 3 PERFORMERS</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:issf.barishaluniversity@gmail.com?subject=Introduction%20to%20CTF%20Workshop">Ask about the workshop →</a>
+        <a class="btn btn-ghost" href="#/committee">Meet the CTF team</a>
+      </div>
+      <div class="flag-line reveal" style="margin-top:36px;max-width:640px" aria-hidden="true">
+        <span style="color:var(--mint)">$</span> <span id="flagTyped"></span><span class="caret"></span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <p class="kicker reveal">Mission brief</p>
+      <h2 class="h2 reveal">Capture the flag. <span class="grad-text">Become the defender.</span></h2>
+      <p class="lede reveal">Capture The Flag is how security researchers learn to think like attackers — solving hands-on challenges to find hidden flags, then using that mindset to build stronger defenses. This workshop is the on-ramp.</p>
+      <div class="grid4" style="margin-top:36px">
+        <article class="card reveal"><span class="m-num">01</span><h3>Flagship Event</h3><p>BU ISSF's flagship event for the next generation of security researchers and ethical hackers.</p></article>
+        <article class="card reveal d1"><span class="m-num">02</span><h3>Partner · Byte Capsule</h3><p>Delivered in partnership with Byte Capsule, bringing practitioner energy to the campus.</p></article>
+        <article class="card reveal d2"><span class="m-num">03</span><h3>October 2026</h3><p>Held in October 2026 as part of the forum's founding season.</p></article>
+        <article class="card reveal d3"><span class="m-num">04</span><h3>BU Students Only</h3><p>Exclusive for University of Barishal students — a closed arena to learn, compete, and connect.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">The podium</p>
+      <h2 class="h2 reveal">Prizes for the <span class="grad-text">Top 3 performers.</span></h2>
+      <div class="podium">
+        <div class="pod reveal"><span class="rank">2</span><span>Second place</span><p style="color:var(--faint);margin:8px 0 0">Prize winner</p></div>
+        <div class="pod p1 reveal d1"><span class="rank">1</span><span>Champion</span><p style="color:var(--faint);margin:8px 0 0">Top performer · prize winner</p></div>
+        <div class="pod reveal d2"><span class="rank">3</span><span>Third place</span><p style="color:var(--faint);margin:8px 0 0">Prize winner</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">Questions</p>
+      <h2 class="h2 reveal">Before you <span class="grad-text">enter the arena.</span></h2>
+      <div style="margin-top:30px">
+        <div class="acc reveal">
+          <button class="acc-btn" type="button" aria-expanded="false">Who can join? <span class="chev">+</span></button>
+          <div class="acc-panel"><p>The Introduction to CTF Workshop is exclusive for University of Barishal students. It is designed for the next generation of security researchers and ethical hackers — beginners welcome; curiosity required.</p></div>
+        </div>
+        <div class="acc reveal">
+          <button class="acc-btn" type="button" aria-expanded="false">Who is behind it? <span class="chev">+</span></button>
+          <div class="acc-panel"><p>BU ISSF, in partnership with Byte Capsule. The forum's CTF department is led by Ramesh Sikder — meet the full founding committee on the <a href="#/committee">Committee page</a>.</p></div>
+        </div>
+        <div class="acc reveal">
+          <button class="acc-btn" type="button" aria-expanded="false">What can I win? <span class="chev">+</span></button>
+          <div class="acc-panel"><p>Prizes go to the Top 3 performers. Beyond the podium, you leave with hands-on CTF experience and a community of defenders — the Vanguard in action.</p></div>
+        </div>
+        <div class="acc reveal">
+          <button class="acc-btn" type="button" aria-expanded="false">When is it? <span class="chev">+</span></button>
+          <div class="acc-panel"><p>October 2026, during BU ISSF's founding season. For workshop questions, email <a href="mailto:issf.barishaluniversity@gmail.com">issf.barishaluniversity@gmail.com</a> or call <a href="tel:+8801797441617">+880 1797 441617</a>.</p></div>
+        </div>
+      </div>
+      <div class="cta-row reveal" style="margin-top:36px">
+        <a class="btn btn-primary" href="#/about/mission-vision">Why we run it — the Vanguard →</a>
+        <a class="btn btn-ghost" href="#/">Back to Home</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<button id="quickExitFab" class="btn btn-exit" type="button" data-quick-exit>Quick Exit ✕</button>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#/" style="margin-bottom:16px">
+          <span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 4.5 5v6c0 5 3.2 8.4 7.5 10.5C16.3 19.4 19.5 16 19.5 11V5L12 2.5Z"/><path d="m8.8 11.6 2.2 2.2 4.2-4.4" stroke="#22d3ee" stroke-linecap="round"/></svg></span>
+          <span class="brand-text"><b>BU ISSF</b><span>Barishal University</span></span>
+        </a>
+        <p>Engineering a secure digital ecosystem through advanced AI research, proactive cyber defense, and trauma-informed victim support.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#/" data-nav="home">Home</a></li>
+          <li><a href="#/about/mission-vision" data-nav="mission">Mission &amp; Vision</a></li>
+          <li><a href="#/support" data-nav="support">Support Sanctuary</a></li>
+          <li><a href="#/committee" data-nav="committee">Committee</a></li>
+          <li><a href="#/event" data-nav="event">Event</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect With Us</h4>
+        <div class="contact-line"><span aria-hidden="true">◎</span><span>Karnakathi, Barishal Sadar Upazila,<br>Barishal, Bangladesh</span></div>
+        <div class="contact-line"><span aria-hidden="true">✉</span><a href="mailto:issf.barishaluniversity@gmail.com">issf.barishaluniversity@gmail.com</a></div>
+        <div class="contact-line"><span aria-hidden="true">☎</span><a href="tel:+8801797441617">+880 1797 441617</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Barishal University Intelligent Systems &amp; Security Forum. All rights reserved.</span>
+      <span>Responsibility · Innovation · Creativity</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var calm = false;
+var currentRoute = "home";
+
+/* ---------- ticker ---------- */
+var words = ["RESPONSIBILITY","INNOVATION","CREATIVITY"];
+var track = document.getElementById("tickerTrack"), tickHtml = "";
+for (var r=0;r<4;r++) words.forEach(function(w){ tickHtml += "<span>✦&nbsp;&nbsp;"+w+"</span>"; });
+track.innerHTML = tickHtml + tickHtml;
+
+/* ---------- router: 5 distinct pages ---------- */
+var routes = {
+  "": "home", "/": "home", "home": "home",
+  "/about/mission-vision": "mission", "about/mission-vision": "mission", "mission": "mission", "mission-vision": "mission",
+  "/support": "support", "support": "support", "sanctuary": "support",
+  "/committee": "committee", "committee": "committee",
+  "/event": "event", "event": "event"
+};
+var routeMeta = {
+  home:      { label:"Home",              title:"BU ISSF — Intelligent Systems & Security Forum" },
+  mission:   { label:"Mission & Vision",  title:"Mission & Vision — BU ISSF" },
+  support:   { label:"Support Sanctuary", title:"Support Sanctuary — BU ISSF" },
+  committee: { label:"Committee",         title:"Committee — BU ISSF" },
+  event:     { label:"Event",             title:"Introduction to CTF Workshop — BU ISSF" }
+};
+function routeFromHash(){
+  var h = window.location.hash.replace(/^#/, "");
+  return routes[h] || routes[h.replace(/\/$/,"")] || "home";
+}
+var wipe = document.getElementById("wipe"), wipeLabel = document.getElementById("wipeLabel");
+var firstLoad = true, transitioning = false;
+function showPage(route){
+  currentRoute = route;
+  document.body.setAttribute("data-route", route);
+  document.title = routeMeta[route].title;
+  document.querySelectorAll(".page").forEach(function(p){
+    p.classList.toggle("active", p.getAttribute("data-page") === route);
+  });
+  document.querySelectorAll("[data-nav]").forEach(function(a){
+    a.classList.toggle("active", a.getAttribute("data-nav") === route);
+  });
+  document.getElementById("routeAnnouncer").textContent = routeMeta[route].label + " page";
+  window.scrollTo(0, 0);
+  onScroll();
+  /* re-arm counters/reveals now visible */
+  document.querySelectorAll('.page[data-page="'+route+'"] [data-count]').forEach(function(el){ cio.observe(el); });
+}
+function navigate(){
+  var route = routeFromHash();
+  closeMenu();
+  if (firstLoad || route === currentRoute && !firstLoad && document.querySelector('.page[data-page="'+route+'"].active')) {
+    firstLoad = false; showPage(route); return;
+  }
+  firstLoad = false;
+  if (calm || reduced || transitioning) { showPage(route); return; }
+  transitioning = true;
+  wipeLabel.textContent = "BU ISSF · " + routeMeta[route].label;
+  wipe.classList.remove("go"); void wipe.offsetWidth; wipe.classList.add("go");
+  setTimeout(function(){ showPage(route); }, 330);
+  setTimeout(function(){ wipe.classList.remove("go"); transitioning = false; }, 760);
+}
+window.addEventListener("hashchange", navigate);
+
+/* ---------- mobile menu ---------- */
+var menuBtn = document.getElementById("menuBtn"), navLinks = document.getElementById("navLinks");
+function closeMenu(){
+  navLinks.classList.remove("open");
+  menuBtn.textContent = "☰"; menuBtn.setAttribute("aria-expanded","false");
+}
+menuBtn.addEventListener("click", function(){
+  var open = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open); menuBtn.textContent = open ? "✕" : "☰";
+});
+
+/* ---------- calm mode ---------- */
+var calmBtn = document.getElementById("calmBtn");
+function setCalm(on){
+  calm = on;
+  document.body.classList.toggle("calm", calm);
+  calmBtn.setAttribute("aria-pressed", calm);
+  calmBtn.textContent = calm ? "◐ Calm mode on" : "◐ Calm mode";
+  document.querySelectorAll("[data-calm-toggle]").forEach(function(b){
+    b.textContent = calm ? "◐ Calm mode is on — tap to resume motion" : "◐ Calm mode — stop all motion";
+    b.setAttribute("aria-pressed", calm);
+  });
+  document.querySelectorAll(".hero-video").forEach(function(v){
+    if (calm || reduced) { v.pause(); } else { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+  });
+  if (!calm) { typeLoop(); flagLoop(); }
+  else { document.getElementById("typed").textContent = phrases[0]; }
+}
+calmBtn.addEventListener("click", function(){ setCalm(!calm); });
+if (reduced) document.querySelectorAll(".hero-video").forEach(function(v){ v.pause(); v.removeAttribute("autoplay"); });
+document.querySelectorAll("[data-calm-toggle]").forEach(function(b){
+  b.setAttribute("aria-pressed","false");
+  b.addEventListener("click", function(){ setCalm(!calm); });
+});
+
+/* ---------- quick exit ---------- */
+function quickExit(){
+  document.title = "Weather";
+  document.body.innerHTML = '<main style="font-family:system-ui,sans-serif;padding:48px 24px;color:#222;background:#fff;min-height:100vh"><h1 style="font-size:1.6rem">Weather</h1><p>Partly cloudy with a chance of rain later today.</p></main>';
+  document.body.style.background = "#fff";
+  try { window.location.replace("https://www.google.com/"); } catch(e) {}
+}
+document.querySelectorAll("[data-quick-exit]").forEach(function(b){
+  b.addEventListener("click", quickExit);
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && currentRoute === "support") quickExit();
+});
+
+/* ---------- scroll progress + vision words ---------- */
+var progress = document.getElementById("progress");
+var vision = document.getElementById("visionText");
+var hlWords = ["world-class","human","empathy","proactive","defense."];
+vision.innerHTML = vision.textContent.trim().split(/\s+/).map(function(w){
+  var hl = hlWords.indexOf(w.toLowerCase()) > -1 ? " hl" : "";
+  return '<span class="w'+hl+'">'+w+"</span>";
+}).join(" ");
+var vWords = vision.querySelectorAll(".w");
+function onScroll(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  progress.style.width = (max > 0 ? (h.scrollTop/max)*100 : 0) + "%";
+  if (currentRoute !== "home") return;
+  var rect = vision.getBoundingClientRect();
+  var p = (window.innerHeight*0.85 - rect.top) / (rect.height + window.innerHeight*0.35);
+  p = Math.max(0, Math.min(1, p));
+  var lit = Math.floor(p * vWords.length);
+  vWords.forEach(function(w,i){ w.classList.toggle("lit", i < lit); });
+}
+window.addEventListener("scroll", onScroll, {passive:true});
+
+/* ---------- reveal on scroll ---------- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:0.01, rootMargin:"0px 0px 30% 0px"});
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+/* ---------- animated counters ---------- */
+function animateCount(el){
+  var target = parseInt(el.getAttribute("data-count"),10), t0 = null, dur = 1600;
+  var fmt = function(n){ return el.hasAttribute("data-plain") ? String(n) : n.toLocaleString(); };
+  if (reduced || calm){ el.textContent = fmt(target); return; }
+  function step(ts){
+    if (!t0) t0 = ts;
+    var p = Math.min(1,(ts-t0)/dur), eased = 1 - Math.pow(1-p,3);
+    el.textContent = fmt(Math.round(target*eased));
+    if (p < 1 && !calm) requestAnimationFrame(step); else el.textContent = fmt(target);
+  }
+  requestAnimationFrame(step);
+}
+var cio = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if (e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); } });
+},{threshold:0.4});
+document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+
+/* ---------- typing lines ---------- */
+var phrases = ["red-team --analyze","ai-security --framework","sanctuary --anonymous --safe","crypto --protocols","defend --human-first"];
+var typed = document.getElementById("typed"), pi = 0, ci = 0, deleting = false, typeTimer = null;
+function typeLoop(){
+  clearTimeout(typeTimer);
+  if (calm || reduced){ typed.textContent = phrases[0]; return; }
+  var word = phrases[pi];
+  typed.textContent = word.slice(0, ci);
+  var delay = deleting ? 34 : 72;
+  if (!deleting && ci === word.length){ delay = 1700; deleting = true; }
+  else if (deleting && ci === 0){ deleting = false; pi = (pi+1)%phrases.length; delay = 350; }
+  else ci += deleting ? -1 : 1;
+  typeTimer = setTimeout(typeLoop, delay);
+}
+typeLoop();
+
+var flagPhrases = ["./capture_the_flag --workshop","flag{think_like_an_attacker}","defend --like_a_vanguard"];
+var flagEl = document.getElementById("flagTyped"), fi = 0, fj = 0, fDel = false, flagTimer = null;
+function flagLoop(){
+  clearTimeout(flagTimer);
+  if (calm || reduced){ flagEl.textContent = flagPhrases[0]; return; }
+  var word = flagPhrases[fi];
+  flagEl.textContent = word.slice(0, fj);
+  var delay = fDel ? 30 : 62;
+  if (!fDel && fj === word.length){ delay = 1900; fDel = true; }
+  else if (fDel && fj === 0){ fDel = false; fi = (fi+1)%flagPhrases.length; delay = 380; }
+  else fj += fDel ? -1 : 1;
+  flagTimer = setTimeout(flagLoop, delay);
+}
+flagLoop();
+
+/* ---------- autonomous particle neural network (no pointer input) ---------- */
+var canvas = document.getElementById("net"), ctx = canvas.getContext("2d");
+var pts = [], W = 0, H = 0, tick = 0;
+function sizeCanvas(){
+  W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight;
+  var n = Math.min(95, Math.floor(W*H/16000));
+  pts = [];
+  for (var i=0;i<n;i++) pts.push({x:Math.random()*W, y:Math.random()*H,
+    vx:(Math.random()-.5)*.45, vy:(Math.random()-.5)*.45, r:Math.random()*1.8+.7});
+}
+sizeCanvas();
+window.addEventListener("resize", sizeCanvas);
+function drawNet(){
+  requestAnimationFrame(drawNet);
+  if (calm || reduced) return;
+  ctx.clearRect(0,0,W,H);
+  tick++;
+  var i,j,p,q,dx,dy,d;
+  for (i=0;i<pts.length;i++){
+    p = pts[i];
+    p.vx += Math.sin(tick/90 + i)*.0016; p.vy += Math.cos(tick/110 + i*1.7)*.0016;
+    p.vx *= .992; p.vy *= .992;
+    if (Math.abs(p.vx) < .12) p.vx += (Math.random()-.5)*.02;
+    if (Math.abs(p.vy) < .12) p.vy += (Math.random()-.5)*.02;
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    p.x = Math.max(0, Math.min(W, p.x)); p.y = Math.max(0, Math.min(H, p.y));
+  }
+  for (i=0;i<pts.length;i++) for (j=i+1;j<pts.length;j++){
+    p = pts[i]; q = pts[j]; dx = p.x-q.x; dy = p.y-q.y; d = dx*dx+dy*dy;
+    if (d < 15000){
+      ctx.strokeStyle = "rgba(56,150,255," + (0.3*(1-d/15000)) + ")";
+      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+    }
+  }
+  for (i=0;i<pts.length;i++){
+    p = pts[i];
+    var pulse = .65 + .35*Math.sin(tick/26 + i*1.3);
+    ctx.fillStyle = i % 5 === 0 ? "rgba(196,181,253,"+pulse+")" : "rgba(103,232,249,"+pulse+")";
+    ctx.shadowColor = i % 5 === 0 ? "rgba(167,139,250,.9)" : "rgba(34,211,238,.9)";
+    ctx.shadowBlur = 8*pulse;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+}
+drawNet();
+
+/* ---------- Trimodal pillars ---------- */
+var pillars = [
+ {title:"The Sanctuary", color:"#34d399",
+  body:"Victims deserve a digital refuge that does not re-traumatize them. A zero-trace, psychologically safe support portal built on Trauma-Informed Computing principles — anonymous access to emergency hotlines, legal rights education, and guides for tools like StopNCII.",
+  tags:["ZERO-TRACE","ANONYMOUS","LEGAL GUIDANCE","STOPNCII"],
+  art:'<svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.1" stroke-linejoin="round"><path d="M12 2.5 4.5 5v6c0 5 3.2 8.4 7.5 10.5C16.3 19.4 19.5 16 19.5 11V5L12 2.5Z"/><path d="M12 16s-3.4-2.1-3.4-4.6A2 2 0 0 1 12 10a2 2 0 0 1 3.4 1.4C15.4 13.9 12 16 12 16Z" stroke-linecap="round"/></svg>'},
+ {title:"The Vanguard", color:"#38bdf8",
+  body:"The youth of Bangladesh must transition from passive technology consumers to active digital defenders. Through interactive learning modules, gamified phishing simulations, and hands-on ethical hacking labs, we cultivate a proactive tech-safety mindset.",
+  tags:["GAMIFIED SIMS","PHISHING LABS","ETHICAL HACKING","CTF"],
+  art:'<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2M14 4c3-2 7-2 7-2s0 4-2 7l-8 8H6v-5l8-8Z"/><circle cx="15" cy="9" r="2.2"/></svg>'},
+ {title:"The Innovation", color:"#a78bfa",
+  body:"Mastering the machine. Our research pillar dives into penetration testing methodologies, edge-AI systems, cryptographic protocols, and the mechanics of Transformer neural networks — analyzing the architecture of threats to build stronger systemic defenses.",
+  tags:["TRANSFORMERS","EDGE-AI","CRYPTOGRAPHY","PEN TESTING"],
+  art:'<svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.1" stroke-linecap="round"><circle cx="12" cy="12" r="2.4"/><circle cx="4.5" cy="6" r="1.8"/><circle cx="19.5" cy="6" r="1.8"/><circle cx="4.5" cy="18" r="1.8"/><circle cx="19.5" cy="18" r="1.8"/><path d="M6 7.2 10 10.4M18 7.2l-4 3.2M6 16.8l4-3.2M18 16.8l-4-3.2"/></svg>'}
+];
+var panel = document.getElementById("pillarPanel");
+function showPillar(i){
+  var p = pillars[i];
+  panel.innerHTML = '<div class="fade-swap"><p class="mono" style="color:'+p.color+';letter-spacing:.2em;font-size:.78rem;margin:0 0 10px">PILLAR 0'+(i+1)+' / 03</p><h3>'+p.title+'</h3><p>'+p.body+'</p><div class="tags">'+p.tags.map(function(t){return "<span>"+t+"</span>";}).join("")+'</div></div><div class="pillar-art fade-swap" aria-hidden="true">'+p.art+"</div>";
+}
+document.querySelectorAll(".tab[data-pillar]").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    document.querySelectorAll(".tab[data-pillar]").forEach(function(t){ t.setAttribute("aria-selected","false"); });
+    tab.setAttribute("aria-selected","true");
+    showPillar(parseInt(tab.getAttribute("data-pillar"),10));
+  });
+});
+showPillar(0);
+
+/* ---------- architecture ---------- */
+var arch = [
+ ["Executive Core","Direction and accountability","The six-member Executive Core — President, Vice Presidents (Technical and Support), General Secretary, Chief Coordinator, and Treasurer — sets strategy and owns delivery across every pillar."],
+ ["Advisory Board","Guidance and oversight","Faculty and practitioner advisors who review research direction, safeguarding practice, and partnerships, keeping the forum academically rigorous and ethically grounded."],
+ ["Threat Research Cell","Offense, understood","The research engine: red team analysis, AI security frameworks, cryptographic protocols, and Transformer mechanics — analyzing the architecture of threats to build stronger systemic defenses."],
+ ["UI/UX Empathy Team","Trauma-informed by design","Designers who ensure every interface — above all the Support Sanctuary — is psychologically safe, zero-trace, and never re-traumatizing. Calm mode is their signature."],
+ ["Community Advocates","Resilience, spread","The bridge to campus and community: campaigns, legal-rights education, and peer support that translate complex cyber law into accessible, actionable knowledge."]
+];
+var archList = document.getElementById("archList"), archPanel = document.getElementById("archPanel");
+archList.innerHTML = arch.map(function(a,i){
+  return '<button class="arch-btn" role="tab" aria-selected="'+(i===0)+'" data-arch="'+i+'"><span>'+a[0]+'</span><span class="mono">0'+(i+1)+'</span></button>';
+}).join("");
+function showArch(i){
+  archPanel.innerHTML = '<div class="fade-swap"><p class="mono" style="color:var(--cyan);letter-spacing:.2em;font-size:.78rem;margin:0 0 10px">'+arch[i][1].toUpperCase()+'</p><h3>'+arch[i][0]+'</h3><p>'+arch[i][2]+'</p></div>';
+  archList.querySelectorAll(".arch-btn").forEach(function(b,j){ b.setAttribute("aria-selected", j===i); });
+}
+archList.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-arch]");
+  if (btn) showArch(parseInt(btn.getAttribute("data-arch"),10));
+});
+showArch(0);
+
+/* ---------- accordions (support guides + event FAQ) ---------- */
+document.querySelectorAll(".acc-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var acc = btn.parentElement, open = acc.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+});
+
+/* ---------- committee: 22 people, search + department/role filter ---------- */
+var people = [
+ ["Arafat Rahman Sijan","President","Executive Core","Computer Science and Engineering","2023-24"],
+ ["Lazmi Rahman Ayman","Vice President (Technical)","Executive Core","Computer Science and Engineering","2021-22"],
+ ["Iffat Ara Achol","Vice President (Support)","Executive Core","Coastal Studies and Disaster Management (CDM)","2021-22"],
+ ["Karina Haolader","General Secretary","Executive Core","Public Administration","2022-23"],
+ ["Ritu Akter Samia","Chief Coordinator","Executive Core","Computer Science and Engineering","2022-23"],
+ ["Afsana","Treasurer","Executive Core","Computer Science and Engineering","2022-23"],
+ ["Rajesh Biswas","Head of IT","Information Technology (IT)","Computer Science and Engineering","2023-24"],
+ ["Ashef Abdullah Adib","Deputy Head of IT","Information Technology (IT)","Public Administration","2023-24"],
+ ["Faria Akter","Head of PR","Public Relations (PR)","Computer Science and Engineering","2023-24"],
+ ["Sabiha Ahmed Ayshi","Deputy Head of PR","Public Relations (PR)","Computer Science and Engineering","2024-25"],
+ ["Sheikh Salman","Head of Marketing and Sponsorship","Marketing & Sponsorship","Marketing","2022-23"],
+ ["Didarul Hossain","Deputy Head of Marketing and Sponsorship","Marketing & Sponsorship","Marketing","2024-25"],
+ ["Emran Hossain","Head of Event Management","Event Management","Marketing","2022-23"],
+ ["Raihanul Aziz","Deputy Head of Event Management","Event Management","Accounting and Information Systems (AIS)","2024-25"],
+ ["S.M Hasibul Hassan Sagor","Head of Content","Content","Marketing","2022-23"],
+ ["Proshenjit Mitra","Deputy Head of Content","Content","Public Administration","2023-24"],
+ ["Mahfuzur Rahman Talha","Head of Innovation and Projects","Innovation & Projects","Computer Science and Engineering","2023-24"],
+ ["Khan Muntasir Billah","Deputy Head of Innovation and Projects","Innovation & Projects","Computer Science and Engineering","2024-25"],
+ ["Lamia Khanom","Head of Research","Research","Computer Science and Engineering","2023-24"],
+ ["Mst Rikti Akter","Deputy Head of Research","Research","Computer Science and Engineering","2022-23"],
+ ["Ramesh Sikder","Head of CTF","Capture The Flag (CTF)","Computer Science and Engineering","2024-25"],
+ ["Kazi Ghalib Hossain","Head of Campaign and Support","Campaign & Support","Law","2023-24"]
+];
+var grid = document.getElementById("peopleGrid"), countEl = document.getElementById("peopleCount");
+var deptFilter = document.getElementById("deptFilter"), roleFilter = document.getElementById("roleFilter"),
+    searchInput = document.getElementById("peopleSearch");
+var rolesSeen = {};
+people.forEach(function(p){
+  if (!rolesSeen[p[1]]){
+    rolesSeen[p[1]] = true;
+    var opt = document.createElement("option");
+    opt.value = p[1]; opt.textContent = p[1];
+    roleFilter.appendChild(opt);
+  }
+});
+/* real portraits for all 22 members, stored with the page under
+   assets/committee/ (no expiring links). Second value is the per-photo
+   object-position crop so faces stay in frame. */
+var photos = {
+ "Afsana": ["assets/committee/afsana.jpg", "38% 18%"],
+ "Didarul Hossain": ["assets/committee/didarul-hossain.jpg", "50% 12%"],
+ "Emran Hossain": ["assets/committee/emran-hossain.jpg", "50% 16%"],
+ "Faria Akter": ["assets/committee/faria-akter.jpg", "50% 12%"],
+ "S.M Hasibul Hassan Sagor": ["assets/committee/hasibul-hasan-sagor.jpg", "62% 18%"],
+ "Iffat Ara Achol": ["assets/committee/iffat-ara-achol.jpg", "18% 28%"],
+ "Kazi Ghalib Hossain": ["assets/committee/kazi-ghalib-hossain.jpg", "50% 30%"],
+ "Lamia Khanom": ["assets/committee/lamia-khanom.jpg", "50% 16%"],
+ "Mahfuzur Rahman Talha": ["assets/committee/mahfuzur-rahman-talha.jpg", "50% 16%"],
+ "Khan Muntasir Billah": ["assets/committee/khan-muntasir-billah.jpg", "50% 20%"],
+ "Proshenjit Mitra": ["assets/committee/proshenjit-mitra.jpg", "50% 12%"],
+ "Ramesh Sikder": ["assets/committee/ramesh-sikder.jpg", "50% 12%"],
+ "Ritu Akter Samia": ["assets/committee/ritu-akter-samia.jpg", "58% 20%"],
+ "Sabiha Ahmed Ayshi": ["assets/committee/sabiha-ahmed-ayshi.jpg", "52% 62%"],
+ "Sheikh Salman": ["assets/committee/sheikh-salman.jpg", "50% 12%"],
+ "Arafat Rahman Sijan": ["assets/committee/arafat-rahman-sijan.jpg", "50% 20%"],
+ "Ashef Abdullah Adib": ["assets/committee/ashef-abdullah-adib.jpg", "46% 14%"],
+ "Lazmi Rahman Ayman": ["assets/committee/lazmi-rahman-ayman.jpg", "54% 32%"],
+ "Karina Haolader": ["assets/committee/karina-haolader.jpg", "50% 60%"],
+ "Raihanul Aziz": ["assets/committee/raihanul-aziz.jpg", "50% 24%"],
+ "Mst Rikti Akter": ["assets/committee/mst-rikti-akter.jpg", "50% 22%"],
+ "Rajesh Biswas": ["assets/committee/rajesh-biswas.jpg", "50% 24%"]
+};
+function initials(name){
+  var parts = name.replace(/\./g,"").split(/\s+/).filter(Boolean);
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length-1][0] : "")).toUpperCase();
+}
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+var deptIcons = {
+ "Executive Core": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 4.5 5v6c0 5 3.2 8.4 7.5 10.5C16.3 19.4 19.5 16 19.5 11V5L12 2.5Z"/><path d="m8.8 11.6 2.2 2.2 4.2-4.4" stroke-linecap="round"/></svg>',
+ "Information Technology (IT)": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
+ "Public Relations (PR)": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+ "Marketing & Sponsorship": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 14-6v14L3 13v-2Z"/><path d="M7 13v6a2 2 0 0 0 4 0v-4.5"/></svg>',
+ "Event Management": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+ "Content": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>',
+ "Innovation & Projects": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z"/></svg>',
+ "Research": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4M11 3v6L5.5 19a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L13 9V3"/><path d="M8 15h8"/></svg>',
+ "Capture The Flag (CTF)": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg>',
+ "Campaign & Support": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10Z"/></svg>'
+};
+/* hierarchy order copied from buissf.org/committee:
+   Executive Core, then Departments & Leadership in this exact order,
+   Head before Deputy inside each department. */
+var hierarchyOrder = ["Executive Core","Information Technology (IT)","Public Relations (PR)",
+  "Marketing & Sponsorship","Event Management","Content","Innovation & Projects",
+  "Research","Capture The Flag (CTF)","Campaign & Support"];
+function personCard(p, rank){
+  var photo = photos[p[0]];
+  var visual = photo
+    ? '<span class="person-photo"><img src="'+photo[0]+'" alt="Portrait of '+esc(p[0])+'" loading="lazy" style="object-position:'+photo[1]+'"></span>'
+    : '<span class="person-photo person-initials" aria-hidden="true"><i>'+initials(p[0])+'</i></span>';
+  return '<article class="person">' + visual +
+    '<span class="person-rank">'+rank+'</span>' +
+    '<div class="person-body"><div class="role">'+esc(p[1])+'</div><h3>'+esc(p[0])+'</h3>' +
+    '<div class="meta">'+esc(p[3])+'<br>Session: '+esc(p[4])+'</div></div></article>';
+}
+function renderPeople(){
+  var dept = deptFilter.value, role = roleFilter.value,
+      q = searchInput.value.trim().toLowerCase();
+  var list = people.filter(function(p){
+    var hay = (p[0]+" "+p[1]+" "+p[2]+" "+p[3]+" "+p[4]).toLowerCase();
+    return (dept === "all" || p[2] === dept) &&
+           (role === "all" || p[1] === role) &&
+           hay.indexOf(q) > -1;
+  });
+  if (!list.length){
+    grid.innerHTML = '<div class="empty">No one matches that combination — try clearing the search or choosing another department or role.</div>';
+  } else {
+    var html = "", deptHeadingShown = false;
+    hierarchyOrder.forEach(function(group){
+      var members = list.filter(function(p){ return p[2] === group; });
+      if (!members.length) return;
+      if (group !== "Executive Core" && !deptHeadingShown){
+        html += '<div class="hier-head"><h3>Departments &amp; Leadership</h3><span class="hier-line"></span></div>';
+        deptHeadingShown = true;
+      }
+      var isExec = group === "Executive Core";
+      html += '<div class="hier-head' + (isExec ? '' : ' dept-head') + '">' +
+        '<span class="dept-icon" aria-hidden="true">' + (deptIcons[group] || "") + '</span>' +
+        (isExec ? '<h3>'+esc(group)+'</h3>' : '<h4>'+esc(group)+'</h4>') +
+        '<span class="hier-line"></span>' +
+        '<span class="hier-count">' + members.length + (members.length === 1 ? ' MEMBER' : ' MEMBERS') + '</span></div>';
+      html += '<div class="' + (isExec ? 'people-exec' : 'people-dept') + '">' +
+        members.map(function(p, i){
+          var rank = isExec ? ("0" + (i + 1)) : (p[1].indexOf("Deputy") === 0 ? "DEPUTY" : "HEAD");
+          return personCard(p, rank);
+        }).join("") + '</div>';
+    });
+    grid.innerHTML = html;
+  }
+  countEl.textContent = "// showing " + list.length + " of " + people.length + " founding members";
+}
+[deptFilter, roleFilter].forEach(function(el){ el.addEventListener("change", renderPeople); });
+searchInput.addEventListener("input", renderPeople);
+renderPeople();
+
+/* ---------- terminal ---------- */
+var termBody = document.getElementById("termBody");
+var commands = {
+  help:"Available commands:\n  mission     — what BU ISSF does\n  vision      — where we're going\n  sanctuary   — support for digital victims\n  pillars     — the Trimodal Initiative\n  committee   — who leads the forum\n  event       — CTF workshop details\n  contact     — reach us\n  goto <page> — home | mission | support | committee | event\n  clear       — clear the terminal",
+  mission:"To engineer a secure digital ecosystem: cutting-edge AI & cybersecurity research, a new generation of proactive cyber defenders, and an accessible, trauma-informed sanctuary for victims of cyber harassment.",
+  vision:"A world-class standard for digital safety and intelligent systems research in Bangladesh — innovation matched by human empathy and proactive digital defense. Goal year: 2030.",
+  sanctuary:"The Support Sanctuary is a zero-trace, psychologically safe refuge: anonymous hotline access, evidence preservation, legal rights education, and StopNCII guides. Type 'goto support' to open it.",
+  pillars:"01 The Sanctuary — empathy & victim support\n02 The Vanguard — gamified labs & ethical hacking\n03 The Innovation — Transformers, edge-AI, cryptography",
+  committee:"22 founding members. President: Arafat Rahman Sijan. VP (Technical): Lazmi Rahman Ayman. VP (Support): Iffat Ara Achol. Type 'goto committee' to meet everyone.",
+  event:"Introduction to CTF Workshop — October 2026, with Byte Capsule. Exclusive for University of Barishal students; prizes for the Top 3 performers. Type 'goto event' for the brief.",
+  contact:"Karnakathi, Barishal Sadar Upazila, Barishal, Bangladesh\nissf.barishaluniversity@gmail.com · +880 1797 441617"
+};
+var gotoMap = { home:"#/", mission:"# /about/mission-vision".replace(" ",""), support:"# /support".replace(" ",""),
+                sanctuary:"# /support".replace(" ",""), committee:"# /committee".replace(" ",""), event:"# /event".replace(" ","") };
+function termLine(text, cls){
+  var p = document.createElement("p");
+  p.className = "ln " + cls; p.textContent = text;
+  termBody.appendChild(p);
+  termBody.scrollTop = termBody.scrollHeight;
+}
+function runCommand(raw){
+  var cmd = raw.trim().toLowerCase();
+  if (!cmd) return;
+  termLine("issf@bu:~$ " + raw.trim(), "in");
+  if (cmd === "clear"){ termBody.innerHTML = ""; return; }
+  if (cmd.indexOf("goto ") === 0){
+    var dest = cmd.slice(5).trim();
+    if (gotoMap[dest]){ termLine("Navigating to " + dest + " …", "out"); window.location.hash = gotoMap[dest]; }
+    else termLine("unknown page: " + dest + " — try home, mission, support, committee, event.", "sys");
+    return;
+  }
+  if (commands[cmd]) termLine(commands[cmd], "out");
+  else termLine("command not found: " + cmd + " — type 'help' to see what's available.", "sys");
+}
+termLine("BU ISSF secure shell — connection established.", "sys");
+termLine("Type 'help' to explore the forum.", "out");
+document.getElementById("termForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var input = document.getElementById("termInput");
+  runCommand(input.value); input.value = "";
+});
+var chips = document.getElementById("cmdChips");
+["help","mission","sanctuary","pillars","committee","event","goto support"].forEach(function(c){
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = c;
+  b.addEventListener("click", function(){ runCommand(c); });
+  chips.appendChild(b);
+});
+
+/* ---------- animated data streams (autonomous) ---------- */
+(function(){
+  var glyphs = "01ABCDEF<>/\\{}[]#$%&*+=:;ΔΣΩλπ";
+  document.querySelectorAll(".ds-track").forEach(function(trackEl, col){
+    var out = "";
+    for (var i=0;i<220;i++){
+      out += glyphs[Math.floor(Math.random()*glyphs.length)] + "\n";
+    }
+    trackEl.textContent = out + out;
+    trackEl.style.animationDuration = (26 + col*9) + "s";
+  });
+})();
+
+/* ---------- boot on the right page ---------- */
+navigate();
+onScroll();
+})();
+</script>
+</body>
+</html>
